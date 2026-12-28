@@ -1,0 +1,9 @@
+node_modules/
+dist/
+preview/
+*.log
+.env*
+game-test-*.jpg
+cold-*.json
+perf-*.json
+*-check.jpg
