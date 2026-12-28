@@ -1,6 +1,6 @@
 # Skittex Studio
 
-The Skittex Studio site includes 30 static pages, interactive Three.js artwork, an editable poster, seven case studies and a project planner. Home Alive is original concept art on the game development page. The playable prototype is Spark Chase.
+The Skittex Studio site includes 30 static pages, interactive Three.js artwork, an editable poster, seven case studies and a project planner. Home Alive is the official game poster on the game development page. The playable prototype is Spark Chase.
 
 ## Run locally
 

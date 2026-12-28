@@ -351,6 +351,6 @@ html:has(.walkthrough dialog[open]){overflow:hidden}
 }
 
 .arcade .display .game{aspect-ratio:auto;gap:20px;padding:12px 12px 24px}
-.arcade .display .game img{width:100%;height:auto;aspect-ratio:1.5;object-fit:contain}
+.arcade .display .game img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
 .arcade .game small{font-size:clamp(10px,.9vw,14px);letter-spacing:.08em}
-.directory .t5 .tile-art img{object-position:center 40%}
+.directory .t5 .tile-art img{object-fit:contain;background:#050505}

@@ -30,7 +30,7 @@ module.exports=({i,services,projects,heading,actions,link,crumb,content,d,row})=
  ${actions(['Amber','Rose','Ice'],'gel')}${jump}</div></div>`
  if(i===8)main=`<div class="arcade"><div>${h('Game','development.')}<p>Our game development service is coming soon. Try our studio prototype while we build it.</p>
  <div class="tool"><small>01　 /　 SPARK CHASE</small><h3>Catch the spark.</h3><p>Tap the star as many times as you can in ten seconds.</p><button class="btn" data-game>Start game ▶</button><output aria-live="polite">Ready</output></div></div>
- <div class="display"><div class="game"><img src="/home-alive.jpg" srcset="/home-alive-small.jpg 768w, /home-alive.jpg 1536w" sizes="(max-width:940px) 85vw, 38vw" width="1536" height="1024" alt="Home Alive game poster. A lone explorer approaches a moonlit house walking on tree roots."><small>HOME ALIVE　 /　 CONCEPT ART</small></div></div></div>`
+ <div class="display"><div class="game"><img src="/home-alive.jpg" srcset="/home-alive-small.jpg 768w, /home-alive.jpg 1536w" sizes="(max-width:940px) 85vw, 38vw" width="1536" height="864" alt="Home Alive, a Tamil horror game by IGD Studio. The title appears against a dark forest."><small>HOME ALIVE　 /　 TAMIL HORROR GAME</small></div></div></div>`
  if(i===8)return crumb+main+row(12,'Explore our live projects')
  const html=content(i,d),tail=html.slice(html.indexOf('</p>')+4)
  const next=i===7?3:i+1
