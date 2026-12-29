@@ -2,6 +2,7 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('nav')
 function toggle(open){
  nav.classList.toggle('show',open)
  menu.setAttribute('aria-expanded',open)
+ menu.setAttribute('aria-label',open?'Close menu':'Open menu')
 }
 menu.onclick=()=>toggle(!nav.classList.contains('show'))
 
@@ -63,6 +64,8 @@ const sequence=document.querySelector('.sequence'),stage=document.querySelector(
 const buttons=[...document.querySelectorAll('[data-step]')]
 function show(n){
  if(!stage||stage.dataset.n===String(n))return
+ const previous=Number(stage.dataset.n||0)
+ stage.style.setProperty('--direction',n<previous?'-1':'1')
  stage.dataset.n=n
  stage.style.setProperty('--progress',(n+1)*20+'%')
  buttons.forEach((b,i)=>{

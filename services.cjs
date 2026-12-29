@@ -1,4 +1,4 @@
-module.exports=({i,services,projects,heading,actions,link,crumb,content,d,row})=>{
+module.exports=({i,services,projects,route,heading,actions,link,crumb,content,d,row})=>{
  const names=['Web development','Brand identity','Video production','Graphic design','Product photography','Game development']
  const styles=['Sites & web apps','Naming & visual systems','Film & editing','Print & digital','Shoots & catalogues','Playable prototype']
  const bottle='<div class="shoot"><div class="bottle"><strong>IRIS</strong><small>EAU DE PARFUM</small></div><small>STUDIO LIGHTING STUDY</small></div>'
@@ -13,7 +13,7 @@ module.exports=({i,services,projects,heading,actions,link,crumb,content,d,row})=
  let main=''
  if(i===3) main=`<div class="web-head">${h('Web','development.')}<div><p>Explore three builds from our Coimbatore studio. Switch screen sizes to see how the same interface adapts.</p>${jump}</div></div>
  <div class="web-console"><div class="web-controls">${actions(ids.map(k=>projects[k][0]),'monitor')}${actions(['Desktop','Phone'],'device')}</div>
- <div class="monitor">${ids.map((k,j)=>`<a href="https://${projects[k][2]}/" target="_blank" rel="noopener" ${j?'hidden':''}><img src="/project${k}.jpg" alt="${projects[k][0]} desktop"><img hidden src="/phone-${k}.jpg" alt="${projects[k][0]} mobile"><span>Open ${projects[k][0]} ↗</span></a>`).join('')}</div></div>`
+ <div class="monitor">${ids.map((k,j)=>`<a href="https://${projects[k][2]}/" target="_blank" rel="noopener" ${j?'hidden':''}><img src="/project${k}.jpg" alt="${projects[k][0]} desktop"><img hidden loading="lazy" src="/phone-${k}.jpg" alt="${projects[k][0]} mobile"><span>Open ${projects[k][0]} ↗</span></a>`).join('')}</div></div>`
  if(i===4)main=`<div class="brand-sheet"><div>${h('Brand','identity.')}<p>A wordmark has to hold together on a label, a storefront and a phone. Try your initials in two typefaces, then switch palettes.</p>
  <label>Monogram<input maxlength="3" data-initials value="Aa" autocomplete="off"></label>
  ${actions(['Clay','Forest','Cobalt'],'palette')}${jump}</div>
@@ -31,7 +31,8 @@ module.exports=({i,services,projects,heading,actions,link,crumb,content,d,row})=
  if(i===8)main=`<div class="arcade"><div>${h('Game','development.')}<p>Our game development service is coming soon. Try our studio prototype while we build it.</p>
  <div class="tool"><small>01　 /　 SPARK CHASE</small><h3>Catch the spark.</h3><p>Tap the star as many times as you can in ten seconds.</p><button class="btn" data-game>Start game ▶</button><output aria-live="polite">Ready</output></div></div>
  <div class="display"><div class="game"><img src="/home-alive.jpg" srcset="/home-alive-small.jpg 768w, /home-alive.jpg 1536w" sizes="(max-width:940px) 85vw, 38vw" width="1536" height="864" alt="Home Alive, a Tamil horror game by IGD Studio. The title appears against a dark forest."><small>HOME ALIVE　 /　 TAMIL HORROR GAME</small></div></div></div>`
- if(i===8)return crumb+main+row(12,'Explore our live projects')
+ main+=require('./field.cjs')(i,services,route)
+ if(i===8)return crumb+main
  const html=content(i,d),tail=html.slice(html.indexOf('</p>')+4)
  const next=i===7?3:i+1
  return crumb+main+'<div class="deliverables"><small>Studio services　/　Coimbatore</small><h2>What we <em>deliver.</em></h2>'+tail+'</div>'+row(next,'Next discipline',names[next-3])

@@ -9,7 +9,7 @@ module.exports = services => `
     <p><a href="mailto:indrajith.skittex@zohomail.in">indrajith.skittex@zohomail.in</a></p>
     <a href="https://wa.me/919384084213">Chat on WhatsApp ↗</a>
   </div>
-  <form data-intents='${require("./studio.cjs").intents(services)}' method="post" action="https://api.web3forms.com/submit">
+  <form data-references='${JSON.stringify(require("./field.cjs").references).replaceAll("'","&#39;")}' data-intents='${require("./studio.cjs").intents(services)}' method="post" action="https://api.web3forms.com/submit">
     <input type="hidden" name="access_key" value="${publicFormKey}">
     <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
     <div class="brief-status"><small>Project brief</small><output></output></div>

@@ -95,6 +95,7 @@ on('[data-game]','click',e=>{
  target.setAttribute('aria-label','Catch the spark');target.textContent='✦'
  arena.parentElement.removeAttribute('aria-hidden')
  arena.append(target)
+ if(e.detail===0)target.focus({preventScroll:true})
  function move(){
   target.style.left=4+Math.random()*72+'%'
   target.style.top=4+Math.random()*60+'%'
@@ -106,7 +107,7 @@ on('[data-game]','click',e=>{
   seconds--
   out.textContent=score+(score===1?' hit · ':' hits · ')+seconds+'s'
   if(seconds===0){
-   clearInterval(timer);target.remove();btn.disabled=false;btn.textContent='Play again';out.textContent=score+(score===1?' hit':' hits')+' in 10 seconds'
+   const focused=document.activeElement===target;clearInterval(timer);target.remove();btn.disabled=false;if(focused)btn.focus({preventScroll:true});btn.textContent='Play again';out.textContent=score+(score===1?' hit':' hits')+' in 10 seconds'
   }
  },1000)
 })
@@ -173,3 +174,45 @@ if(document.querySelector('.study')){
  document.querySelectorAll('header nav a')[1].setAttribute('aria-current','location')
 }
 
+
+/* Service studies share the choice made in the interactive demo. */
+;(()=>{
+ const field=document.querySelector('.field')
+ if(!field)return
+ const takes=[...field.querySelectorAll('[data-take]')]
+ const panels=[...field.querySelectorAll('[aria-live] p')]
+ const link=field.querySelector('a')
+ const tools=[...document.querySelectorAll('[data-monitor],[data-palette],[data-poster],[data-gel]')]
+ const seek=document.querySelector('[data-timeline]')
+ function select(i){
+  takes.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
+  panels.forEach((p,j)=>p.hidden=i!==j)
+  field.dataset.active=i
+  if(link.search)link.href=link.href.replace(/study=\d/,'study='+i)
+ }
+ tools.forEach((btn,i)=>btn.addEventListener('click',()=>select(i)))
+ takes.forEach((btn,i)=>btn.onclick=()=>{
+  select(i)
+  tools[i]?.click()
+  if(seek){seek.value=[0,4000,7600][i];seek.dispatchEvent(new Event('input'))}
+ })
+ seek?.addEventListener('input',()=>select(Math.min(2,Math.floor(seek.value/2700))))
+ const initials=document.querySelector('[data-initials]')
+ initials?.addEventListener('input',()=>field.querySelectorAll('text').forEach(el=>el.textContent=initials.value.trim()||'Aa'))
+ const light=document.querySelector('[data-light]')
+ light?.addEventListener('input',()=>field.style.setProperty('--light',light.value+'%'))
+ const game=document.querySelector('.game')
+ if(game)new MutationObserver(()=>select(game.querySelector('button')?0:2)).observe(game,{childList:true})
+ game?.addEventListener('click',e=>{if(e.target.closest('button'))select(1)})
+})()
+;(()=>{
+ const cards=[...document.querySelectorAll('.p12 .project')]
+ if(!cards.length)return
+ const arrange=()=>{
+  const visible=cards.filter(c=>!c.hidden)
+  cards.forEach(c=>c.classList.toggle('feature-work',c===visible[0]||c===visible[5]))
+  document.querySelector('.work-count').textContent=visible.length+' projects'
+ }
+ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',arrange))
+ arrange()
+})()

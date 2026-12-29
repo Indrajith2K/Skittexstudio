@@ -10,6 +10,9 @@
   const selected = params.get('service')
   if (selected && [...service.options].some(option => option.value === selected)) {
     service.value = selected
+    const study=params.get('study')
+    const reference=JSON.parse(form.dataset.references)[service.selectedIndex-1]?.[study]
+    if (/^[0-2]$/.test(study)&&reference) message.value='I’m interested in '+selected.toLowerCase()+'. The '+reference+' example caught my eye. '
     const intent=params.get('intent')
     if (/^[0-3]$/.test(intent)) message.value += JSON.parse(form.dataset.intents)[selected]?.[intent] || ''
   }

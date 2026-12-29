@@ -7,7 +7,22 @@ const colors=['#c62c10','#d47f0a','#282827']
 
 let worker,render,busy=false,queued=false,size=1,resolvePoster,settle
 const initialized=new Promise(resolve=>settle=resolve)
-const state=()=>({rx,ry,angle,color:colors[finish],size})
+// Move the actual mesh and camera together as the opening composition exits.
+let travel=0,exitAt=0,span=1
+function measureExit(){
+ const rect=box.getBoundingClientRect()
+ exitAt=rect.top+scrollY
+ span=Math.max(1,rect.height)
+}
+function followScroll(){
+ if(paused||motion.matches||drag)return
+ const t=Math.min(1,Math.max(0,(scrollY-exitAt+span*.30)/(span*1.3)))
+ travel=t*t*(3-2*t)
+}
+const state=()=>({rx:rx+travel*.55,ry:ry-travel*1.1,angle:angle+travel*.86,color:colors[finish],size,travel})
+addEventListener('scroll',followScroll,{passive:true})
+addEventListener('resize',()=>{measureExit();followScroll()})
+document.fonts.ready.then(()=>{measureExit();followScroll()})
 function painted(){
  if(!lab.classList.contains('ready')){clearTimeout(watchdog);lab.classList.add('ready')}
 }
@@ -94,10 +109,13 @@ function wake(){cancelAnimationFrame(id);if(visible)id=requestAnimationFrame(tic
 new ResizeObserver(()=>{
  const s=Math.min(1250,Math.round(box.clientWidth*Math.min(1.7,devicePixelRatio)))
  if(s)size=s
+ measureExit();followScroll()
  wake()
 }).observe(box)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()}).observe(box)
 function update(){
+ if(motion.matches)travel=0
+ followScroll()
  pause.textContent=paused?'▶':'Ⅱ'
  pause.setAttribute('aria-label',paused?'Play rotation':'Pause rotation')
  wake()

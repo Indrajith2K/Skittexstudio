@@ -17,7 +17,7 @@ module.exports=({i,d,link,cta,grid,card,route,works,projects,pages,services,esc,
   return crumb+hero(label('Kovaipudur, Coimbatore')+heading('Inside','Skittex.')+'<p>We design brands, make films and build software from our studio in Coimbatore. The same team behind Skidraw and SnapBooth works on client launches.</p><div class="jump">'+link(12,'Explore our work ↗','btn hot')+'<a href="#team">Meet the founders ↓</a></div>',emblem)+
   require('./founders.cjs')({link,label,works,grid})
  }
- if(i>=2&&i<=8)return require('./services.cjs')({i,services,projects,heading,actions,link,crumb,content,d,row})
+ if(i>=2&&i<=8)return require('./services.cjs')({i,services,projects,route,heading,actions,link,crumb,content,d,row})
  if(i>=9&&i<=11||i===20){
   const html=content(i,d),end=html.indexOf('</p>')+4
   const local=[
@@ -36,7 +36,7 @@ module.exports=({i,d,link,cta,grid,card,route,works,projects,pages,services,esc,
   const brief=i===20?'<a class="btn hot" href="https://fileboop.skittex.in/">Open FileBoop PDF ↗</a>':i===8?link(12,'See our live projects ↗','btn hot'):`<a class="btn hot" href="/contact?service=${encodeURIComponent(services[city?0:i-3])}">Discuss a project ↗</a>`
   return crumb+hero(label(city?'Regional studio services':i===20?'Made by Skittex':'Discipline 0'+(i-2)+' / 06')+titleLine+intro+'<div class="jump">'+brief+'</div>',demo)+(i===8?'':tail.replace(/<a class="btn hot"[^>]*>[^<]*<\/a>/,''))+(city?row(3,'Our web development services'):i===3?row(12,'See the portfolio'):extra(i))
  }
- if(i===12)return crumb+heading('Selected','work.')+require('./proof.cjs')(link)+actions(['All projects','Client sites','Studio tools'],'filter')+grid(works.join(''))
+ if(i===12)return crumb+heading('Selected','work.')+'<p>Two client websites and five tools we built in the studio. Follow a project from its first design question to the working interface.</p>'+actions(['All projects','Client sites','Studio tools'],'filter')+'<output class="work-count" aria-live="polite">7 projects</output>'+grid(works.join(''))+require('./proof.cjs')(link)
  if(i===13){
  const html=content(i,d)
  return crumb+heading('Choose your','scope.')+html.replace('<div class="grid">',actions(['Compare all','Essentials','Content launch','Full brand'],'plan')+'<div class="grid">')

@@ -23,7 +23,7 @@ for(const f of ['home-alive.jpg','home-alive-small.jpg','form.webp','dragon-smal
 fs.writeFileSync(out+'/robots.txt','User-agent: *\nAllow: /\nSitemap: https://skittex.in/sitemap.xml\n')
 const logo=link(0,'<img src="/mark.png" alt="">SKITTEX<b>.</b> <small>STUDIO</small>','logo')
 const cta=link(19,'Start a project <span>↗</span>','btn hot')
-const header='<header>'+logo+'<nav id="links">'+link(0,'Home')+link(12,'Work')+link(2,'Services')+link(1,'About')+link(13,'Pricing')+link(15,'Blog')+'</nav>'+cta+'<button aria-expanded="false" aria-controls="links" id="menu" aria-label="Toggle menu"><u></u><u></u></button></header>'
+const header='<a class="skip-link" href="#content">Skip to content</a><header>'+logo+'<nav id="links" aria-label="Primary">'+link(0,'Home')+link(12,'Work')+link(2,'Services')+link(1,'About')+link(13,'Pricing')+link(15,'Blog')+'</nav>'+cta+'<button aria-expanded="false" aria-controls="links" id="menu" aria-label="Toggle menu"><u></u><u></u></button></header>'
 const foot='<footer>'+logo+'<div>'+link(9,'Coimbatore')+link(10,'Chennai')+link(11,'Erode')+'</div><div>'+link(14,'FAQ')+link(20,'FileBoop PDF')+link(19,'Contact')+'</div></footer>'
 const services=['Web development','Brand identity','Video production','Graphic design','Product photography','Game development']
 const body=i=>pages[i].text.split('Get in Touch').slice(1).join('Get in Touch').split('Skittex Studio\nCREATIVE')[0].trim()
@@ -54,7 +54,7 @@ fs.writeFileSync(out+'/sitemap.xml',fs.readFileSync('./content/sitemap.xml','utf
 const works=projects.map(([name,desc,url],k)=>`
 <a class="project example${k}" href="${route(23+k)}">
  <div class="screen" style="--case:${studies.stories[k].tone};--accent:${studies.stories[k].highlight};view-transition-name:skittex${k}">${require("./studio.cjs").art(k)}<div class="browser"><small>● ● ●　 ${url}</small><img src="/card${k}.jpg" width="760" height="494" decoding="async" loading="lazy" alt=""></div><img class="pocket" src="/phone-${k}.jpg" alt="" loading="lazy"></div>
- <div class="caption"><div><small>0${k+1} / ${desc}</small><h3>${name}</h3><p class="outcome">${studies.stories[k].number} ${studies.stories[k].unit}</p><small class="read-study">Read case study →</small></div><span>→</span></div>
+ <div class="caption"><div><small>0${k+1} / ${desc}</small><h3>${name}</h3><p class="project-line">${studies.stories[k].lead}</p><p class="outcome">${studies.stories[k].number} ${studies.stories[k].unit}</p><small class="read-study">Read case study →</small></div><span>→</span></div>
 </a>`)
 const steps=[
  ['Strategy','Start with the','audience.','Who are we talking to? We map out what your customers need to see, understand and do.'],
@@ -77,7 +77,7 @@ const home=`<div class="hero">
 <div class="pitch">
 <div class="location"><i></i> Independent creative studio　 /　 Coimbatore, IN</div>
 <h1>Brands you<br>can <em>feel.</em><br>Products you<br>can <em>use.</em></h1>
-<p>We’re Skittex. We build brands, shoot films and write code in Coimbatore. Try our work here. Turn the sculpture into a poster with your name on it.</p>
+<p>We’re Skittex. We build brands, shoot films and write code in Coimbatore. Turn the sculpture into a poster with your name on it.</p>
 <div class="actions">${cta}<a class="btn" href="#why">Why Skittex? <span>↓</span></a></div>
 </div>
 <div class="lab">
@@ -133,9 +133,13 @@ function extra(i){
 }
 pages.forEach((d,i)=>{
 const title=({1:'About Skittex',2:'Our services',12:'Selected work',13:'Project packages',15:'Studio journal',19:'Start a project',20:'FileBoop PDF'})[i]||d.heads[0]
-const desc=d.description
+const meta=require('./metadata.cjs')(i,pages,services,esc)
 let dir=path.join(out,route(i));fs.mkdirSync(dir,{recursive:true})
-let html='<!doctype html><html lang="en"><meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(d.title)+'</title><meta name="description" content="'+esc(desc)+'"><link rel="canonical" href="'+d.url+'"><link rel="icon" type="image/png" href="/mark.png"><link rel="preload" as="font" type="font/woff2" crossorigin href="/syne.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/0.woff2"><link rel="stylesheet" href="/style.css">'+(i===0?'':'<link rel="stylesheet" href="/pages.css"><script defer src="/pages.js"></script>'+(i===19?'<script defer src="/contact.js"></script>':''))+'<link rel="stylesheet" href="/typography.css"><script defer src="/ui.js"></script>'+(i===0?'<script defer src="/sculpture.js"></script>':i===1?'<link rel="preload" as="script" fetchpriority="low" href="/emblem.js">' :'')+'<body class="p'+i+'">'+header+'<main>'+(i?'<div class="inner">'+(i>=23?studies.render(i-23,projects,link,esc):require('./pages.cjs')({i,d,link,cta,grid,card,route,works,projects,pages,services,esc,body,after,headline,title,content,extra,row,list}))+'</div>':home)+(i===19||i===22?'':require('./studio.cjs').panel(i,services,route))+'</main>'+foot+'</body></html>'
+let html='<!doctype html><html lang="en"><meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="canonical" href="'+d.url+'"><link rel="icon" type="image/png" href="/mark.png"><link rel="preload" as="font" type="font/woff2" crossorigin href="/syne.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/0.woff2"><link rel="preload" href="/fraunces.woff2" as="font" crossorigin><link rel="stylesheet" href="/style.css">'+(i===0?'':'<link rel="stylesheet" href="/pages.css"><script defer src="/pages.js"></script>'+(i===19?'<script defer src="/contact.js"></script>':''))+'<link rel="stylesheet" href="/typography.css"><script defer src="/ui.js"></script>'+(i===0?'<script defer src="/sculpture.js"></script>':i===1?'<link rel="preload" as="script" fetchpriority="low" href="/emblem.js">' :'')+'<body class="p'+i+'">'+header+'<main id="content" tabindex="-1">'+(i?'<div class="inner">'+(i>=23?studies.render(i-23,projects,link,esc):require('./pages.cjs')({i,d,link,cta,grid,card,route,works,projects,pages,services,esc,body,after,headline,title,content,extra,row,list}))+'</div>':home)+(i===19||i===22?'':require('./studio.cjs').panel(i,services,route))+'</main>'+foot+'</body></html>'
+if(i===0){
+ const first=require('esbuild').transformSync(fs.readFileSync('style.css','utf8')+'\n'+fs.readFileSync('typography.css','utf8'),{loader:'css',minify:true}).code
+ html=html.replace('<link rel="stylesheet" href="/style.css">','<style>'+first+'</style>').replace('<link rel="stylesheet" href="/typography.css">','')
+}
 if(i===0)html=html.replace('<meta name="viewport"','<script>if(location.protocol!=="file:"&&window.Worker&&HTMLCanvasElement.prototype.transferControlToOffscreen){try{window.studioWorker=new Worker("/knot.js")}catch{}}if(!location.hash&&!history.state&&performance.getEntriesByType("navigation")[0]?.type==="navigate")document.documentElement.classList.add("boot");setTimeout(()=>document.documentElement.classList.remove("boot"),4000)</script><meta name="viewport"')
 if(i===22)html=html.replace('<title>', '<meta name="robots" content="noindex,nofollow"><title>');fs.writeFileSync(dir+'/index.html',html)
 })
@@ -153,7 +157,7 @@ pages.forEach((d,i)=>{
  const [slug,query]=value.split('?'),j=pages.findIndex((_,k)=>route(k)===slug)
  return key+'="'+(j<0?slug.slice(1):file(j))+(query?'?'+query:'')+'"'
  })
- fs.writeFileSync(offline+'/'+file(i),html.replaceAll('/home-alive-', 'home-alive-').replace(', /home-alive.jpg',', home-alive.jpg'))
+ fs.writeFileSync(offline+'/'+file(i),html.replaceAll('url(/','url(').replaceAll('/home-alive-', 'home-alive-').replace(', /home-alive.jpg',', home-alive.jpg'))
 })
 
 

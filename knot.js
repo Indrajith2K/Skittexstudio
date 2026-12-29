@@ -44,7 +44,8 @@ let renderer,scene,camera,mesh
  
 
  if(typeof document!=='undefined')await renderer.compileAsync(scene,camera)
- return ({size,rx,ry,angle,color})=>{
+ return ({size,rx,ry,angle,color,travel=0})=>{
+  camera.position.z=6.6+1.9*travel
   if(canvas.width!==size)renderer.setSize(size,size,false)
   mesh.material.uniforms.pigment.value.set(color)
   mesh.rotation.set(rx,ry,angle)

@@ -30,11 +30,11 @@ function start(){
  const geo=new BufferGeometry()
  geo.setAttribute('position',new Float32BufferAttribute(pos,3))
  geo.setAttribute('seed',new Float32BufferAttribute(seeds,3))
- const uniforms={time:{value:0},phase:{value:0},size:{value:1},resolution:{value:1},box:{value:new Vector2()},rotationXY:{value:new Vector2()}}
+ const uniforms={travel:{value:0},time:{value:0},phase:{value:0},size:{value:1},resolution:{value:1},box:{value:new Vector2()},rotationXY:{value:new Vector2()}}
  const mat=new ShaderMaterial({uniforms,transparent:true,depthWrite:false,
  vertexShader:`
  attribute vec3 seed;
- uniform float time,phase,size,resolution;
+ uniform float travel,time,phase,size,resolution;
  uniform vec2 box,rotationXY;
  varying vec4 tint;
  void main(){
@@ -49,12 +49,17 @@ function start(){
  p.yz=mat2(cos(tilt),sin(tilt),-sin(tilt),cos(tilt))*p.yz;
  p*=size;
  float spread=sin(phase*3.141593);
- float f=a+t*.14;
+ float beat=sin(15.707963*travel);
+ float turn=beat*beat;
+ float f=a+t*.14+travel*3.141593;
  vec2 rect=vec2(cos(f),sin(f));
  rect=rect*box/pow(pow(abs(rect.x),12.)+pow(abs(rect.y),12.),1./12.);
  float jitter=(seed.z-.5)*(12.+100.*pow(seed.y,7.));
  vec3 frame=vec3(rect+vec2(cos(b),sin(b))*jitter,cos(4.*f+t)*12.+jitter);
  vec3 swirl=vec3(cos(a*2.+b+t)*1.7,sin(a*3.+t)*.78+.18*cos(b*2.),sin(a+t+b)) * size;
+ float arc=6.283185*travel+f;
+ frame.z+=turn*size*.36*sin(arc*2.+b*.2);
+ frame.xy+=turn*size*.065*vec2(sin(arc*3.),cos(arc*2.));
  p=mix(p,frame,phase)+spread*swirl;
  vec4 mv=modelViewMatrix*vec4(p,1.);
  gl_Position=projectionMatrix*mv;
@@ -70,6 +75,7 @@ function start(){
  float r=length(gl_PointCoord-.5);
  gl_FragColor=vec4(tint.rgb,tint.a*(1.-smoothstep(.25,.5,r)));
  }`})
+ const pointer=new Vector2()
  const cloud=new Points(geo,mat)
  cloud.frustumCulled=false
  scene.add(cloud)
@@ -90,7 +96,7 @@ function start(){
   const panel=demo.firstElementChild
   const active=[...demo.children].find(el=>el.offsetWidth)||panel
   const width=active.offsetWidth
-  measures={hr,dr,wr,width,heroMark:hr.top+hr.height*.6,height:active.offsetHeight,top:sequence.getBoundingClientRect().top,end:sequence.getBoundingClientRect().bottom}
+  measures={stageHeight:stage.offsetHeight,hr,dr,wr,width,heroMark:hr.top+hr.height*.6,height:active.offsetHeight,top:sequence.getBoundingClientRect().top,end:sequence.getBoundingClientRect().bottom}
   dirty=false
  }
  function render(t){
@@ -106,13 +112,19 @@ function start(){
   const cx=mix(mix(hr.left+hr.width*(mobile?.82:.80),dr.left+dr.width/2,into),wr.left+wr.width/2,out)
   const cy=mix(mix(mobile?heroMark:hr.top+hr.height*.44,dr.top+dr.height/2,into),wr.top+wr.height/2,out)
   const radius=mobile?(w<=700?Math.min(w*.117,51):Math.min(w*.104,82)):Math.min(w*.15,h*.24)
+  const travel=clamp(-top/Math.max(1,end-top-measures.stageHeight))
+  uniforms.travel.value=travel
+  const tilt=Math.sin(travel*Math.PI*5)
+  cloud.rotation.y=tilt*.17
+  cloud.rotation.x=.11*Math.sin(travel*Math.PI*10)
+  cloud.rotation.z=tilt*.048
   uniforms.time.value=t*.001
   uniforms.phase.value=into
   uniforms.box.value.set(mix(width,wr.width,out)*.51+9,mix(height,wr.height,out)*.51+9)
   uniforms.size.value=radius
-  uniforms.rotationXY.value.lerp(new Vector2(px,py),.06)
+  uniforms.rotationXY.value.lerp(pointer.set(px,py),.06)
   cloud.position.set(cx-w/2,h/2-cy+Math.sin(t*.001)*6*(1-into),0)
-  canvas.style.opacity=(mobile?.72+.18*into:1)*smooth(into*3)*(1-out)
+  canvas.style.opacity=(mobile?.72+.18*into:1)*smooth(into*3)*(1-out)*smooth((wr.top/h-.7)/.30)
   renderer.render(scene,camera);if(!document.body.classList.contains('webgl')&&renderer.info.render.calls>0)document.body.classList.add('webgl')
  }
  function wake(){
@@ -137,7 +149,7 @@ const nearStage=new IntersectionObserver(entries=>{
  try{start()}catch(error){console.warn('Using simplified studio animation',error)}
 },{rootMargin:'600px 0px'})
 nearStage.observe(sequence)
-reduced.addEventListener('change',()=>{if(!reduced.matches&&!document.querySelector('.dust'))nearStage.observe(sequence)})
+reduced.addEventListener('change',()=>{if(!reduced.matches&&!document.querySelector('.dust')){nearStage.unobserve(sequence);nearStage.observe(sequence)}})
 
 
 

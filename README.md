@@ -23,6 +23,8 @@ The build reads the page copy in `content/`, the templates in the root directory
 With Google Chrome installed, build first and run these separately.
 
 - `npm test` checks the live worker, controls, export, scroll sequence, game art and game interaction at phone, tablet and desktop sizes.
+- `node verify-site.cjs` checks metadata, service controls, brief links and keyboard navigation.
+- `node accessibility.cjs` runs automated axe checks across 30 pages at two widths.
 - `npm run cold` launches fresh browser processes for three trials per profile and writes `cold-run.json`.
 - `node performance.cjs all-pages` loads every route at all three widths and checks for overflow and page errors.
 
@@ -32,8 +34,8 @@ The local production build ran in headless Chrome with cache disabled. Each entr
 
 | Profile | Network and CPU emulation | LCP | 3D ready |
 | --- | --- | ---: | ---: |
-| 390 × 844 | 4 Mbps, 100 ms, 4× slowdown | 2.31 s | 3.06 s |
-| 768 × 1024 | 10 Mbps, 50 ms, 2× slowdown | 2.07 s | 2.59 s |
-| 1440 × 900 | 30 Mbps, 20 ms, native CPU | 1.78 s | 2.22 s |
+| 390 × 844 | 4 Mbps, 100 ms, 4× slowdown | 2.05 s | 2.64 s |
+| 768 × 1024 | 10 Mbps, 50 ms, 2× slowdown | 1.86 s | 2.14 s |
+| 1440 × 900 | 30 Mbps, 20 ms, native CPU | 1.73 s | 2.17 s |
 
-The still frame appears while the live sculpture initializes. Browser startup, graphics drivers, and hosting can all affect these lab measurements. The tablet and desktop readiness times exceeded the single original baseline runs. Physical devices and field performance remain unmeasured.
+The still frame appears while the live sculpture initializes. Browser startup, graphics drivers, and hosting can all affect these lab measurements. Physical devices and field performance remain unmeasured.

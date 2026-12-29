@@ -7,3 +7,4 @@ game-test-*.jpg
 cold-*.json
 perf-*.json
 *-check.jpg
+accessibility-results.json
