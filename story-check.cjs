@@ -10,40 +10,32 @@ const assert=require('node:assert/strict')
  p.on('pageerror',e=>errors.push(e.message))
  await p.goto(require('url').pathToFileURL(require('path').resolve('preview/about.html')).href)
  await p.evaluate(()=>document.documentElement.style.scrollBehavior='auto')
+ if(width===390||width===1440)await p.screenshot({path:'narrative'+width+'.jpg'})
  await p.locator('[data-reel]').first().click()
  for(let i=0;i<6;i++){
  await p.locator('.cuts>div:visible img').evaluate(img=>img.decode())
  await p.keyboard.press('ArrowRight')
  }
  await p.keyboard.press('Escape')
- for(const el of await p.locator('#team button').all())await el.click()
- await p.locator('#archive').evaluate(el=>el.scrollIntoView())
- await p.locator('.leaf button').last().click()
- await p.waitForFunction(()=>document.querySelectorAll('.plate-art')[1].dataset.visible==='true')
- await p.locator('.leaf button').first().click()
- await p.waitForFunction(()=>document.querySelectorAll('.plate-art')[0].dataset.visible==='true')
- for(let i=0;i<8;i++){
- await p.locator('#chapter-'+i).evaluate(el=>el.scrollIntoView({block:'center'}))
- await p.waitForFunction(i=>document.querySelectorAll('.plate-art')[i].dataset.visible==='true',i)
- await p.locator('.plate-art[data-visible=true] img').evaluate(img=>img.decode())
+ assert.equal(await p.locator('.scene-print').count(),8)
+ await p.locator('.memoir summary').click();for(const img of await p.locator('.memoir img:visible').all()){
+ await img.scrollIntoViewIfNeeded()
+ await img.evaluate(el=>el.decode())
  }
- for(let i=0;i<5;i++){
- await p.locator('.drawing-copy>div').nth(i).evaluate(el=>el.scrollIntoView({block:'center'}))
- await p.waitForFunction(n=>document.querySelector('.drawing-screen').dataset.shot===String(n),i)
- if(i===3){
- const r=await p.locator('.pad canvas').boundingBox()
- assert(r.y>=0&&r.y+r.height<850,JSON.stringify(r))
- await p.mouse.move(r.x+55,r.y+65)
+ await p.locator('.paper canvas').evaluate(el=>el.scrollIntoView({block:'center'}))
+ const r=await p.locator('.paper canvas').boundingBox()
+ await p.mouse.move(r.x+50,r.y+65)
  await p.mouse.down()
- await p.mouse.move(r.x+105,r.y+90,{steps:5})
+ await p.mouse.move(r.x+155,r.y+120,{steps:10})
  await p.mouse.up()
- }
- if(i===4)assert.match(await p.locator('.flight').getAttribute('d'),/ L429 119$/)
- }
+ assert(await p.locator('.paper canvas').evaluate(el=>el.getContext('2d').getImageData(0,0,810,540).data.some(x=>x)))
+ await p.locator('.paper button').click()
+ await p.locator('.memoir summary').click()
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
  assert.deepEqual(errors,[])
  console.log('pass',width)
  }))
  }finally{await b.close()}
 })()
+
 
