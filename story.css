@@ -71,3 +71,23 @@ body:has(#cinema[open]){overflow:hidden}
 #studio-files a{color:var(--red)}
 @media(max-width:720px){.origin-art{margin-bottom:24px}.old-site{grid-template-columns:1fr}.history{margin-block:16px}.history button{padding:12px 0}.era h3{font-size:26px}}
 .history{scroll-margin-top:96px}
+.book{display:grid;grid-template-columns:54% 1fr;gap:6%;align-items:start}
+.folio{position:sticky;top:18svh;z-index:2}
+.plates{position:relative;aspect-ratio:1.5;overflow:hidden;border-radius:20px;background:#32150e}
+.plate-art{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .55s,scale .85s;scale:1.055}
+.plate-art[data-visible=true]{opacity:1;scale:1}
+.plates .plate-art img{display:block;width:200%;max-width:none;height:200%;margin:0;transform:translate(var(--x),var(--y));border-radius:0}
+.leaf{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font:13px monospace}
+.leaf button{border:1px solid #bda69c;border-radius:50%;height:42px;width:42px;font-size:20px}
+.leaf button:disabled{opacity:.3}
+.chapters>div{min-height:74svh;display:flex;flex-direction:column;align-items:start;justify-content:center;padding:30px 0}
+.chapters h3{font-size:clamp(32px,3.6vw,68px);line-height:1.04;margin:16px 0}
+@media(max-width:720px){
+.book{display:block}
+.folio{top:68px;padding:6px 0;background:var(--paper)}
+.plates{max-height:32svh;margin:auto}
+.chapters>div{min-height:65svh;justify-content:flex-start;padding:26px 0}
+.chapters h3{font-size:29px}
+.chapters p{font-size:16px;line-height:1.5}
+}
+@media(max-height:490px){.folio{top:6px}.plates{max-height:42svh;margin:auto}}

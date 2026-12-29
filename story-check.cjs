@@ -16,8 +16,17 @@ const assert=require('node:assert/strict')
  await p.keyboard.press('ArrowRight')
  }
  await p.keyboard.press('Escape')
- for(const el of await p.locator('#team button,.history button').all())await el.click()
- await p.locator('.era:visible img').evaluate(img=>img.decode())
+ for(const el of await p.locator('#team button').all())await el.click()
+ await p.locator('#archive').evaluate(el=>el.scrollIntoView())
+ await p.locator('.leaf button').last().click()
+ await p.waitForFunction(()=>document.querySelectorAll('.plate-art')[1].dataset.visible==='true')
+ await p.locator('.leaf button').first().click()
+ await p.waitForFunction(()=>document.querySelectorAll('.plate-art')[0].dataset.visible==='true')
+ for(let i=0;i<8;i++){
+ await p.locator('#chapter-'+i).evaluate(el=>el.scrollIntoView({block:'center'}))
+ await p.waitForFunction(i=>document.querySelectorAll('.plate-art')[i].dataset.visible==='true',i)
+ await p.locator('.plate-art[data-visible=true] img').evaluate(img=>img.decode())
+ }
  for(let i=0;i<5;i++){
  await p.locator('.drawing-copy>div').nth(i).evaluate(el=>el.scrollIntoView({block:'center'}))
  await p.waitForFunction(n=>document.querySelector('.drawing-screen').dataset.shot===String(n),i)

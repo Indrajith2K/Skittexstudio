@@ -10,17 +10,33 @@
    document.getElementById(item.getAttribute('aria-controls')).hidden=!active
   })
  })
- const years=list('.history button')
- years.forEach((btn,i)=>btn.onclick=()=>years.forEach((item,j)=>{
-  $('.next-era').textContent=i===years.length-1?'Back to 2024 ↺':'Next chapter →'
-  item.setAttribute('aria-pressed',i===j)
-  list('.era')[j].hidden=i!==j
- }))
- $('.next-era').onclick=()=>{
-  const current=years.findIndex(button=>button.getAttribute('aria-pressed')==='true')
-  years[(current+1)%years.length].click()
-  $('.history').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
+ const pages=list('.chapters>div'), art=list('.plate-art'), folio=$('.folio')
+ const [prev,nextPage]=list('.leaf button')
+ let current=-1
+ function readPage(){
+  const r=folio.getBoundingClientRect()
+  const mobile=matchMedia('(max-width:720px)').matches
+  const line=mobile?Math.max(innerHeight*.51,r.height+68+innerHeight*.19):innerHeight*.5
+  let n=0
+  pages.forEach((el,i)=>{if(el.getBoundingClientRect().top<=line)n=i})
+  if(current===n)return
+  current=n
+  art.forEach((el,i)=>{el.dataset.visible=i===n;el.setAttribute('aria-hidden',i!==n)})
+  $('.leaf span').textContent='0'+(n+1)+' / 08'
+  prev.disabled=n===0
+  nextPage.disabled=n===7
  }
+ function go(delta){
+  const target=pages[current+delta]
+  if(!target)return
+  const offset=matchMedia('(max-width:720px)').matches?folio.offsetHeight+86:innerHeight*.16
+  window.scrollBy({top:target.getBoundingClientRect().top-offset,behavior:reduced.matches?'instant':'smooth'})
+ }
+ prev.onclick=()=>go(-1)
+ nextPage.onclick=()=>go(1)
+ addEventListener('scroll',readPage,{passive:true})
+ addEventListener('resize',readPage)
+ readPage()
  const screen=$('.drawing-screen'), steps=list('.drawing-copy>div')
  const pad=$('.pad canvas'),ctx=pad.getContext('2d'),flight=$('.flight')
  const original=flight.getAttribute('d')
