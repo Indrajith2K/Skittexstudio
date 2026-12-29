@@ -19,8 +19,8 @@ ${art(4,'a student carrying his laptop to college')}
 <p>That was the rhythm of the early days. Learn enough code to make something move. Go to class. Come home with another idea.</p></div></div>
 <div class="interlude">${label('2025　 /　 Coimbatore')}<h2>The year the laptop became <em>a studio.</em></h2>
 <p>Indrajith founded Skittex while he was still a student. He had no office and little money to spare. What changed was who was waiting for the work. Alongside his college assignments, he now had promises to keep to clients.</p></div>
-<div class="diptych">${art(1,'a dragon taking shape in a notebook')}${art(5,'a Google brand ambassador speaking on campus')}</div>
-<p class="aside-copy">While still a student, Indrajith became a brand ambassador for Google. On campus, he represented a name everyone knew. After class, he was building one of his own.</p>
+<div class="diptych">${art(1,'a dragon taking shape in a notebook')}${art(5,'a Google Student Ambassador speaking on campus')}</div>
+<p class="aside-copy">Indrajith became a Google Student Ambassador. On campus, he represented a name everyone knew. After class, he was building one of his own.</p>
 <div class="silence">
 ${art(6,'a student by a rain-streaked window')}
 <div>${label('Home Alive　 /　 An unreleased Tamil horror game')}
