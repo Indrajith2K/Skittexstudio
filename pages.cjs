@@ -14,7 +14,7 @@ module.exports=({i,d,link,cta,grid,card,route,works,projects,pages,services,esc,
   <div class="model"><img src="/dragon-small.png" alt=""><canvas tabindex="0" aria-label="Skittex dragon. Drag or use arrow keys to rotate."></canvas></div>
   <small>↔ Drag to rotate</small>
   <div class="switch">${['Dragon','Design','Code','Film'].map((s,j)=>`<button data-shape="${['The Skittex dragon','A folded design surface','The building blocks of our websites','A strip of motion picture film'][j]}" aria-pressed="${!j}">${s}</button>`).join('')}</div><output aria-live="polite">The Skittex dragon</output></div>`
-  return crumb+hero(label('Kovaipudur, Coimbatore')+heading('Inside','Skittex.')+'<p>We design brands, make films and build software from our studio in Coimbatore. The same team behind Skidraw and SnapBooth works on client launches.</p><div class="jump">'+link(12,'Explore our work ↗','btn hot')+'<a href="#team">Meet the founders ↓</a></div>',emblem)+
+  return crumb+hero(label('Kovaipudur, Coimbatore')+heading('Inside','Skittex.')+'<p>We design brands, make films and build software from our studio in Coimbatore. The same team behind Skidraw and SnapBooth works on client launches.</p><div class="jump">'+link(12,'Explore our work ↗','btn hot')+'<button class="btn" data-reel>Watch showreel ▶</button><a href="#team">Meet the founders ↓</a></div>',emblem)+
   require('./founders.cjs')({link,label,works,grid})
  }
  if(i>=2&&i<=8)return require('./services.cjs')({i,services,projects,route,heading,actions,link,crumb,content,d,row})

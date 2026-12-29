@@ -1,0 +1,61 @@
+.portraits button{position:relative;width:100%;padding:0;display:block;overflow:hidden}
+.portraits button span{position:absolute;right:8%;bottom:8%;background:white;color:#201917;border-radius:50%;width:36px;line-height:36px;font-size:24px;transition:transform .4s}
+.portraits [aria-expanded=true] span{transform:rotate(45deg)}
+#team button img{transition:scale .6s}
+#team button:is(:hover,:focus-visible) img{scale:1.05}
+#team:has(.crew-note:not([hidden])){grid-template-rows:auto auto auto}
+.crew-note{grid-column:1/-1;margin-top:24px;padding:24px;background:white;border-radius:18px}
+.crew-note a{color:var(--red)}
+.history{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0}
+.history button{border-top:2px solid #ccc;padding:18px 0;text-align:left;font-size:clamp(13px,1.4vw,19px)}
+.history button[aria-pressed=true]{border-color:#bb3217;color:#9c2613;font-weight:800}
+.era:not([hidden]),.drawing-grid,#principles>div{display:grid;grid-template-columns:54% 1fr;gap:6%;align-items:center}
+.era img{width:100%;aspect-ratio:1.6;object-fit:contain;background:#211b19;border-radius:18px}
+.era h3,.drawing-copy h3{font-size:clamp(28px,3vw,52px);line-height:1.05;margin:16px 0}
+.drawing-grid{align-items:start}
+.drawing-screen{position:sticky;top:22svh;background:radial-gradient(#60483935 1px,transparent 1px) 0 0/18px 18px,#fffaf0;aspect-ratio:1.5;border-radius:24px;overflow:hidden;color:#452e25}
+.drawing-screen>*{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s,transform .7s}
+.drawing-screen strong{display:grid;place-items:center;font-size:clamp(35px,5vw,88px);letter-spacing:-.08em}
+.drawing-screen img{object-fit:contain;background:white}
+.drawing-screen:not([data-shot="1"]) strong,.drawing-screen:not([data-shot="2"]) img,.drawing-screen:not([data-shot="0"]) .rough,[data-shot="1"] .flight{opacity:0}
+.drawing-screen:not([data-shot="3"]) .pad{display:none}
+.drawing-screen:is([data-shot="1"],[data-shot="4"]){color:#614eda;background:#eae5ff}
+.drawing-screen[data-shot="1"] svg{transform:translate(4%,-9%) scale(.8)}
+.pad{background:radial-gradient(#7669aa45 1px,transparent 1px) 0 0/18px 18px,white}
+.pad canvas{width:100%;height:100%;touch-action:none}
+.pad button{position:absolute;top:8px;right:8px;background:#352766;color:white;border-radius:32px;padding:10px 16px}
+.drawing-copy>div{min-height:64svh;display:flex;flex-direction:column;align-items:start;justify-content:center}
+#principles>div{border-top:1px solid var(--line);padding:28px 0}
+#principles h3{font-size:clamp(28px,3.5vw,65px);line-height:1.06;margin:0}
+#cinema{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:none;margin:0;padding:0;background:#100f11;color:#fff;overflow:hidden}
+body:has(#cinema[open]){overflow:hidden}
+.cuts>div,.cuts img{position:absolute;inset:0;width:100%;height:100%}
+.cuts img{object-fit:contain}
+.cuts>div>div{position:absolute;bottom:0;width:100%;padding:18vh 6vw 105px;background:linear-gradient(transparent,#080507ed 70%)}
+#cinema small,#cinema h3{color:white;margin:10px 0}
+#cinema h3{font-size:clamp(32px,6vw,92px)}
+.transport,.exit-cut{position:absolute;background:#191616ed;border:1px solid #ffffff60;border-radius:40px;color:white}
+.exit-cut{top:24px;right:24px;padding:13px 20px}
+.transport{bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap}
+.transport button{padding:14px 16px}
+.transport output{font:13px monospace}
+@media(prefers-reduced-motion:no-preference){
+.era:not([hidden]),.crew-note:not([hidden]),.cuts>div:not([hidden]){animation:storyIn .55s both}
+[data-shot="4"] .flight{stroke-dasharray:1;animation:ink 1.8s linear both}
+
+@supports(animation-timeline:view()){
+#principles>div{animation:storyIn linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+}}
+@keyframes storyIn{from{opacity:0;transform:translateY(22px)}}
+@keyframes ink{from{stroke-dashoffset:1}}
+
+@media(max-width:720px),(max-height:540px){
+.era:not([hidden]),.drawing-grid,#principles>div{display:block}
+.era img{margin-bottom:22px}
+.history{grid-template-columns:1fr 1fr}
+.drawing-screen{top:76px;max-height:32svh;margin:auto;z-index:1}
+.drawing-copy>div{min-height:62svh;justify-content:flex-start;padding-top:6svh}
+.drawing-copy>div:last-child{min-height:50svh}
+}
+.p1 .inner{overflow:clip}.drawing-screen{align-self:start}.drawing-screen .pad canvas{position:static;display:block}
+.drawing-screen .pad canvas{pointer-events:auto;opacity:1;z-index:auto;cursor:crosshair}
