@@ -28,9 +28,9 @@ body:has(#cinema[open]){overflow:hidden}
 .opening p{max-width:32ch;color:#fff6e9;text-shadow:0 1px 6px black}
 .memoir :is(.opening,.silence) small{color:#ffd4b3}
 .opening button{margin-left:18px}
-.passage,.silence,.diptych,.road{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.passage,.silence,.diptych{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
 .passage,.silence,.memoir .feature{margin-block:var(--space)}
-.passage .scene-print,.road .scene-print,.silence img,.memoir>.scene-print,.byline img{border-radius:18px}
+.passage .scene-print .scene-print,.silence img,.memoir>.scene-print,.byline img{border-radius:18px}
 .interlude{max-width:900px;margin:var(--space) auto 44px;text-align:center}
 .interlude h2{font-size:clamp(42px,6.1vw,105px)}
 .interlude p,.aside-copy{max-width:58ch;margin-inline:auto}
@@ -41,9 +41,9 @@ body:has(#cinema[open]){overflow:hidden}
 .silence figure{grid-column:2;grid-row:2}
 .silence figure img{border:1px solid #ffffff40}
 .silence figcaption{margin-top:10px;font-size:13px}
-.road{gap:0;grid-template-columns:60% 40%}
-.road>img{width:120%;margin-left:-20%;position:relative;box-shadow:0 22px 42px #240b0829;border-radius:12px}
-.words{margin-top:40px}
+
+
+
 .booth strong{color:#aa301a;font:800 clamp(40px,6vw,100px)/1.2 Manrope;letter-spacing:-.07em}
 .byline{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .byline img{aspect-ratio:1;object-fit:cover}
@@ -58,7 +58,7 @@ body:has(#cinema[open]){overflow:hidden}
 .paper button{position:absolute;right:12px;top:12px;padding:8px 16px;border-radius:24px;background:#312650;color:white}
 @media(prefers-reduced-motion:no-preference){
 @supports(animation-timeline:view()){
-.memoir :is(.passage,.interlude,.silence>div,.silence figure,.diptych,.road){animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+.memoir :is(.passage,.interlude,.silence>div,.silence figure,.diptych){animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 @keyframes unfold{from{opacity:.28;translate:0 28px}}
 }}
 @media(max-width:820px){
@@ -71,9 +71,16 @@ body:has(#cinema[open]){overflow:hidden}
 .opening button{margin-left:10px}
 .silence{padding:24px 6%}
 .passage .scene-print,.paper,.byline{width:100%;max-width:510px;margin:auto}
-.road,.diptych{display:grid;grid-template-columns:1fr;gap:8px}
-.road>img{margin:0;width:100%}
+
+
 }
 .memoir .scene-print{padding:0;border:0}.memoir .scene-print img{inset:0}.opening .scene-print img{object-fit:fill}
 
 .memoir .opening h1{animation:none;color:#fff}.memoir .scene-print{width:100%}.opening .scene-print{width:68%}@media(max-width:820px){.opening .scene-print{width:100%}}
+
+.p1 .memoir #team{grid-template-rows:auto;grid-template-columns:1fr 1fr;padding:0;margin-bottom:0}
+.memoir #drawing-story{margin-top:clamp(40px,5vw,76px)}
+.memoir .silence figure img{height:auto;aspect-ratio:3/2;object-fit:contain}
+.memoir .travel-story{margin-top:32px}
+@media(max-width:820px){.p1 .memoir #team{display:flex}}
+@media(max-width:820px){.memoir .diptych{grid-template-columns:1fr}}

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 ;(async()=>{
  const b=await chromium.launch({channel:'chrome'})
  try{
- await Promise.all([320,390,768,1440].map(async width=>{
+ await Promise.all([320,390,768,1440,2506].map(async width=>{
  const p=await b.newPage({viewport:{width,height:850},reducedMotion:width===320?'reduce':'no-preference'})
  p.setDefaultTimeout(4500)
  const errors=[]
@@ -18,6 +18,10 @@ const assert=require('node:assert/strict')
  }
  await p.keyboard.press('Escape')
  assert.equal(await p.locator('.scene-print').count(),8)
+ const gap=await p.evaluate(()=>document.querySelector('#drawing-story').getBoundingClientRect().top-Math.max(...Array.from(document.querySelector('#team').children,el=>el.getBoundingClientRect().bottom)))
+ assert(gap>=0&&gap<140,'gap '+gap)
+ assert.equal(await p.locator('.travel-story img').count(),1)
+ assert.equal(await p.locator('.silence figure img').getAttribute('src'),'home-alive-story.png')
  await p.locator('.memoir summary').click();for(const img of await p.locator('.memoir img:visible').all()){
  await img.scrollIntoViewIfNeeded()
  await img.evaluate(el=>el.decode())

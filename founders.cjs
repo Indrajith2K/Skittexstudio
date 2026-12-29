@@ -24,14 +24,13 @@ ${art(4,'a student carrying his laptop to college')}
 <div class="silence">
 ${art(6,'a student by a rain-streaked window')}
 <div>${label('Home Alive　 /　 An unreleased Tamil horror game')}
-<h2>We had a date<br> on the poster.</h2><p>Indrajith wrote the screenplay, directed and produced <i>Home Alive</i>. Look closely at the original artwork and you’ll see the word “release.”</p>
+<h2>We set a date.</h2><p>Indrajith wrote the screenplay, directed and produced <i>Home Alive</i>. The original poster announced a release date.</p>
 <p>We couldn’t afford to release the game.</p></div>
-<figure><img loading="lazy" src="/home-alive.jpg" alt="Original Home Alive poster announcing a planned release"><figcaption>Original poster　 /　 ${link(8,'View the game archive ↗')}</figcaption></figure>
+<figure><img loading="lazy" src="/home-alive-story.png" width="1536" height="1024" alt="Home Alive illustrated poster with a lone figure approaching a house under a red moon"><figcaption>Reimagined artwork　 /　 ${link(8,'View original poster ↗')}</figcaption></figure>
 <div><h2>What do you do with a game nobody gets to play?</h2><p>We kept the poster. It’s a record of what we tried to make, and of the distance between finishing a piece of work and getting it into someone’s hands.</p></div></div>
 <div class="interlude">${label('A question we still ask')}<h2>What happens <em>after</em> the first impression?</h2>
 <p>For a traveller looking at the hills, it might be a very practical question. Can we fit this trip into three days?</p></div>
-<div class="road">${art(2,'a road winding through the hills of Tamil Nadu')}<img loading="lazy" src="/project0.jpg" alt="The D2R Holidays website"></div>
-<div class="passage words"><h2>Give the itinerary as much care as <em>the photograph.</em></h2><div><p>That was the challenge with D2R Holidays. A photograph could make someone want to go. The day-by-day plan helped them decide whether they could.</p>
+<div class="passage travel-story">${art(2,'a road winding through the hills of Tamil Nadu')}<div><small>D2R Holidays</small><h2>Beyond <em>the photograph.</em></h2><p>That was the challenge with D2R Holidays. A photograph could make someone want to go. The day-by-day plan helped them decide whether they could.</p>
 <p>For manufacturers, we worked across languages. For schools, we built websites. Each time, we had to learn what the person on the other side of the screen needed to do next.</p>${link(23,'Explore D2R Holidays ↗')}</div></div>
 <div class="passage booth">${art(3,'friends posing in photo strips')}<div>${label('SnapBooth　 /　 Version one')}<h2>Everyone <em>squeeze in.</em></h2>
 <p>Pick a strip. Work out who stands where. Try to keep a straight face for the last shot.</p>
@@ -42,7 +41,7 @@ ${art(6,'a student by a rain-streaked window')}
 <div id="drawing-story" class="passage"><div class="paper"><canvas width="810" height="540" aria-label="Draw a path for the paper plane"></canvas><button>Clear</button></div><div>${label('A moment from Skidraw')}<h2>Try drawing <em>a line.</em></h2><p>When you’re explaining an idea, even a sign-up form can interrupt the thought. That’s why Skidraw lets you draw as a guest. Sketch here and lift your finger to send a paper plane along your line.</p>${link(29,'Read the Skidraw story ↗')}</div></div>
 ${art(7,'two developers watching a paper plane fly over Coimbatore')}
 <div class="feature"><div>${label('Skittex Studio　 /　 Your project')}<h2>What would you like to put in <em>someone’s hands?</em></h2><p>Tell us who it’s for and the first thing you want them to do. That’s where we’ll start.</p><div class="jump">${link(19,'Tell us your idea ↗','btn hot')}<button data-reel>Watch the reel ▶</button></div></div>${emblem}</div>
-<details><summary>From the archive　 /　 Earlier Skittex designs</summary><div class="diptych"><img src="/archive-home.jpg" loading="lazy" alt="Former Skittex homepage"><img loading="lazy" src="/archive-work.jpg" alt="Previous studio portfolio"></div><p>Illustrated scenes on this page are AI-generated interpretations of the studio’s story. The portraits, poster and website captures are original material.</p></details>
+<details><summary>From the archive　 /　 Earlier Skittex designs</summary><div class="diptych"><img src="/archive-home.jpg" loading="lazy" alt="Former Skittex homepage"><img loading="lazy" src="/archive-work.jpg" alt="Previous studio portfolio"></div><p>Illustrated scenes on this page are AI-generated interpretations of the studio’s story. The portraits, original archival poster and website captures are original material.</p></details>
 </div>
 <dialog id="cinema" aria-label="Skittex studio showreel"><div class="cuts">${cuts.map(([name,type,img],i)=>`<div hidden><img data-src="/${img}" alt=""><div><small>0${i+1} / ${type}</small><h3>${name}</h3></div></div>`).join('')}</div>
 <button class="exit-cut" aria-label="Close showreel">Close ×</button><div class="transport"><button aria-label="Previous shot">←</button><button>Pause</button><output></output><button aria-label="Next shot">→</button></div></dialog>`
