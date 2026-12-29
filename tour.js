@@ -52,7 +52,7 @@ const tip=landing.cloneNode()
 trail.append(tip)
 document.body.append(trail)
 const stroke=trail.querySelector('path')
-let origin,finish,edge,dock,queued=false
+let origin,finish,edge,dock,queued=false,track=[]
 function measureTrail(){
  const body=document.body.getBoundingClientRect()
  const start=why.getBoundingClientRect()
@@ -64,29 +64,41 @@ function measureTrail(){
  trail.style.top=origin+'px'
  trail.style.height=finish+'px'
  trail.style.width=(dock+24)+'px'
+ const length=finish-76
+ if(length<1)return
+ const bend=Math.min(14,edge*.34)
+ const count=Math.max(1,Math.round(length/260))
+ track=[]
+ let path='M'+edge+' 0'
+ let x=edge
+ for(let i=1;i<=count+1;i++){
+  const y=(i-1)*length/count
+  const d=i>count?76:length/count
+  const next=i>count?dock:i===count?edge:edge+(i%2?bend:-bend)
+  track.push({x,next,y,d})
+  path+=' C'+x+' '+(y+d/3)+' '+next+' '+(y+2*d/3)+' '+next+' '+(y+d)
+  x=next
+ }
+ stroke.setAttribute('d',path)
  drawTrail()
 }
 function drawTrail(){
  queued=false
- const length=finish-76
- if(length<1)return
- const y=quiet.matches?finish:Math.min(finish,innerHeight*.69-trail.getBoundingClientRect().top)
- trail.hidden=false
+ if(!track.length)return
+ const top=trail.getBoundingClientRect().top
+ // Sweep through the viewport every two screens, always advancing along the page.
+ const travel=Math.max(0,-top/innerHeight)
+ const height=innerHeight*(.51-.27*Math.cos(Math.PI*travel))
+ const remaining=document.documentElement.scrollHeight-scrollY-innerHeight
+ const y=quiet.matches?finish:Math.min(finish,Math.max(height-top,finish-remaining*2))
  trail.style.visibility=y>0?'visible':'hidden'
- const t=Math.max(0,Math.min(1,(y-length)/76))
- const x=edge+(dock-edge)*t*t*(3-2*t)
+ const segment=track.find(part=>part.y+part.d>=y)||track.at(-1)
+ const u=Math.max(0,Math.min(1,(y-segment.y)/segment.d))
+ const x=segment.x+(segment.next-segment.x)*u*u*(3-2*u)
+ const t=Math.max(0,1-(finish-y)/48)
  const size=Math.min(38,edge*1.85+4)
  const h=size*1.65
- const end=Math.max(0,y-h/2+6)
- const swing=edge*.52
- let path='M'+edge+' 0'
- for(let a=0;a<length;a+=480){
-  const d=Math.min(480,length-a)
-  path+=' c'+swing+' '+d*.35+' '+(-swing)+' '+d*.65+' 0 '+d
- }
- path+=' C'+edge+' '+(length+32)+' '+dock+' '+(length+24)+' '+dock+' '+(finish-20)
- if(stroke.getAttribute('d')!==path)stroke.setAttribute('d',path)
- stroke.parentNode.style.height=end+'px'
+ stroke.parentNode.style.height=Math.max(0,y-h*.36)+'px'
  tip.style.cssText='width:'+size+'px;height:'+h+'px;left:'+x+'px;top:'+y+'px;opacity:'+(1-t)
  landing.style.opacity=t
 }
