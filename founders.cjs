@@ -1,11 +1,11 @@
 const archive=[
- ['Roots','Kovaipudur, Coimbatore','Indrajith and Dwarkesh lead Skittex from Kovaipudur. Our earlier homepage put the location first, introducing the studio through the city where we work.','archive-home.jpg','Earlier Skittex homepage'],
- ['Client work','An itinerary you can read','Our earlier portfolio brought branding, web and video together. On D2R Holidays, the same question shaped the photography and the interface. Once a place catches your eye, how do you find out what a day there looks like?','archive-work.jpg','Previous Skittex portfolio',23],
- ['Studio tools','A board before a login','Building our own tools gave us a way to test decisions ourselves. Open Skidraw as a guest and your first draft lives in the browser. You can start a diagram while everyone is still on the call.','project6.jpg','Skidraw website',29],
- ['Today','The studio becomes a playground','The homepage now doubles as a small print studio. Turn the sculpture, choose a finish and put your name on a poster you can keep.','form.webp','Interactive Skittex sculpture',0]
+ ['2024','After class, a game.','In Coimbatore, Indrajith K. U. spent the hours between assignments learning to code and making games on his laptop. Getting a character to move across a screen raised a bigger question. What else could he build himself?','A student building a game at night in Coimbatore'],
+ ['2025','A name for the work.','Indrajith founded Skittex Studio in 2025 while still a student. College deadlines set the pace. With little money and no dedicated office, he took on design and software work between classes. When client work slowed down, he kept experimenting.','A dragon taking shape in a student sketchbook'],
+ ['Client work','The brief got bigger.','A travel company needed a website that made an itinerary easy to follow. A manufacturer needed marketing materials in several languages. Schools needed websites of their own. Each brief gave us another reason to bring writing, design and code to the same desk.','A road winding from a laptop through tea estates, a factory and a campus',23],
+ ['SnapBooth','Two million generations.','Friends could make a photo strip together from a browser. By the time SnapBooth reached two million generations, we had a reason to build version two. Alongside Takkunu PDF, it gave us a second job at the studio. We now look after products people use long after launch.','Photo strips spilling out of a laptop',27]
 ]
 const crew=[
- ['i','Indrajith','CEO & Founder','Direction & production','The Home Alive poster credits Indrajith with screenplay, direction and production. Those three jobs meet in a single frame. What does the audience need to see, and what should stay in the dark?',8,'See Home Alive'],
+ ['i','Indrajith K. U.','CEO & Founder','Direction & production','Indrajith balanced his studies with building Skittex and became a student brand ambassador. His early interest in games took him into storytelling. For Home Alive, he wrote the screenplay, directed and produced the project.',8,'See Home Alive'],
  ['d','Dwarkesh','Co-Founder & CTO','Technology & product','Dwarkesh leads the technical side of Skittex. One engineering decision you can try in our own work is how Skidraw handles a first visit. A guest draft opens without an account and stays in the browser.',29,'Explore Skidraw']
 ]
 const chapters=[
@@ -17,12 +17,13 @@ const chapters=[
 ]
 const cuts=[['D2R Holidays','Travel · Web','project0.jpg'],['Bulletinn Groups','Education · Web','project1.jpg'],['Skidraw','Digital whiteboard','project6.jpg'],['SnapBooth','Browser photography','project4.jpg'],['Home Alive','Tamil horror · Poster','home-alive.jpg'],['Skittex','Interactive sculpture','form.webp']]
 module.exports=({link,label,works,grid})=>`
+<section id="archive">${label('Our illustrated story · Coimbatore, India')}<h2>It started <em>after class.</em></h2>
+<div class="history" role="group" aria-label="Story chapters">${archive.map(([tag],i)=>`<button aria-pressed="${!i}" aria-controls="chapter-${i}">${tag}</button>`).join('')}</div>
+<div aria-live="polite">${archive.map(([tag,title,copy,alt,page],i)=>`<div id="chapter-${i}" class="era" ${i?'hidden':''}><div class="origin-art"><img loading="lazy" src="/origin.png" alt="Illustration of ${alt}" style="--x:${i%2?-50:0}%;--y:${i>1?-50:0}%"></div><div><small>0${i+1} / 04　 ·　 ${tag}</small><h3>${title}</h3><p>${copy}</p>${page?link(page,'Read case study ↗','btn'):''}</div></div>`).join('')}</div>
+<button class="next-era">Next chapter →</button></section>
 <section id="team">${label('Kovaipudur · Coimbatore')}<h2>Meet the <em>founders.</em></h2>
 <div class="portraits">${crew.map(([id,name,role,craft,body,page,cta])=>`<figure><button aria-expanded="false" aria-controls="bio-${id}" aria-label="About ${name}"><img src="/founder-${id}.jpg" loading="lazy" alt="${name}"><span aria-hidden="true">+</span></button><figcaption><h3>${name}</h3><p>${role}</p></figcaption></figure>`).join('')}</div>
 ${crew.map(([id,name,role,craft,body,page,cta])=>`<div hidden class="crew-note" id="bio-${id}"><small>${name} / ${craft}</small><p>${body}</p>${link(page,cta+' ↗')}</div>`).join('')}</section>
-<section id="archive">${label('Our story · Studio archive')}<h2>How Skittex <em>evolved.</em></h2>
-<div class="history">${archive.map(([tag,title,copy,img,alt,page],i)=>`<button aria-pressed="${!i}">0${i+1}　${tag}</button>`).join('')}</div>
-${archive.map(([tag,title,copy,img,alt,page],i)=>`<div class="era" ${i?'hidden':''}><img loading="lazy" src="/${img}" alt="${alt}"><div><small>${alt}</small><h3>${title}</h3><p>${copy}</p>${page==null?'':link(page,page?'Read case study ↗':'Visit the playground ↗','btn')}</div></div>`).join('')}</section>
 <section id="drawing-story">${label('From idea to reality / Skidraw')}<h2>Follow the <em>line.</em></h2>
 <div class="drawing-grid">
 <div class="drawing-screen" data-shot="0">
@@ -35,6 +36,11 @@ ${archive.map(([tag,title,copy,img,alt,page],i)=>`<div class="era" ${i?'hidden':
 <div class="pad"><canvas width="810" height="540" aria-label="Drawing demo. Drag here to sketch."></canvas><button>Clear</button></div>
 </div>
 <div class="drawing-copy">${chapters.map(([tag,title,copy],i)=>`<div><small>0${i+1} / ${tag}</small><h3>${title}</h3><p>${copy}</p>${i===4?link(29,'Read the Skidraw case study ↗','btn'):''}</div>`).join('')}</div></div></section>
+<section id="studio-files">${label('Behind the scenes · Git history')}<h2>Open the <em>studio files.</em></h2>
+<div class="old-site"><figure><img loading="lazy" src="/archive-home.jpg" alt="Earlier Skittex homepage"><figcaption>Earlier homepage</figcaption></figure><figure><img loading="lazy" src="/archive-work.jpg" alt="Earlier Skittex work gallery"><figcaption>Earlier portfolio</figcaption></figure></div>
+<details><summary>0a10801　 /　 Home Alive</summary><p>We replaced the temporary game artwork with Indrajith’s original Tamil horror poster. The forest, lettering and production credits belong to the game itself.</p>${link(8,'See the poster ↗')}</details>
+<details><summary>e68a4a1　 /　 The sculpture</summary><p>We connected the sculpture’s movement to the scroll through the homepage. You can also turn it by hand, choose a finish and save your own poster.</p>${link(0,'Turn the sculpture ↗')}</details>
+<details><summary>62df70e　 /　 A flight path</summary><p>The drawing above becomes a path. We sample 101 points along it and use them to guide the paper plane, so the route changes with every sketch.</p><a href="#drawing-story">Draw another route ↑</a></details></section>
 <section id="principles">${label('Our creative philosophy')}<h2>What earns a <em>place?</em></h2>
 ${[['A photograph','should lead somewhere.','On D2R Holidays, a landscape leads to a day-by-day itinerary.'],['A blank page','should invite a mark.','Skidraw lets a guest draw before asking them to register.'],['A camera','can wait.','SnapBooth shows the strip first so friends can plan their poses.']].map(([a,b,c])=>`<div><h3>${a} <em>${b}</em></h3><p>${c}</p></div>`).join('')}
 <button class="btn hot" data-reel>Watch studio showreel ▶</button></section>

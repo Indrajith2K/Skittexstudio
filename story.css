@@ -59,3 +59,15 @@ body:has(#cinema[open]){overflow:hidden}
 }
 .p1 .inner{overflow:clip}.drawing-screen{align-self:start}.drawing-screen .pad canvas{position:static;display:block}
 .drawing-screen .pad canvas{pointer-events:auto;opacity:1;z-index:auto;cursor:crosshair}
+.era .origin-art{aspect-ratio:1.5;overflow:hidden;border-radius:20px;background:#371712}
+.era .origin-art img{display:block;width:200%;max-width:none;height:200%;object-fit:fill;border-radius:0;transform:translate(var(--x),var(--y)) scale(1.006);transform-origin:center;margin:0}
+.next-era{display:block;margin:24px 0 0 auto;border-bottom:1px solid currentColor;padding:10px 0;color:var(--red)}
+.old-site{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+.old-site figure{margin:0}
+.old-site img{width:100%;border-radius:16px;display:block}
+.old-site figcaption{padding-top:12px}
+#studio-files summary{font-weight:700;cursor:pointer;padding:20px 0}
+#studio-files details{border-top:1px solid var(--line);padding-bottom:12px}
+#studio-files a{color:var(--red)}
+@media(max-width:720px){.origin-art{margin-bottom:24px}.old-site{grid-template-columns:1fr}.history{margin-block:16px}.history button{padding:12px 0}.era h3{font-size:26px}}
+.history{scroll-margin-top:96px}

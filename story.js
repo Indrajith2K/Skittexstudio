@@ -12,9 +12,15 @@
  })
  const years=list('.history button')
  years.forEach((btn,i)=>btn.onclick=()=>years.forEach((item,j)=>{
+  $('.next-era').textContent=i===years.length-1?'Back to 2024 ↺':'Next chapter →'
   item.setAttribute('aria-pressed',i===j)
   list('.era')[j].hidden=i!==j
  }))
+ $('.next-era').onclick=()=>{
+  const current=years.findIndex(button=>button.getAttribute('aria-pressed')==='true')
+  years[(current+1)%years.length].click()
+  $('.history').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
+ }
  const screen=$('.drawing-screen'), steps=list('.drawing-copy>div')
  const pad=$('.pad canvas'),ctx=pad.getContext('2d'),flight=$('.flight')
  const original=flight.getAttribute('d')

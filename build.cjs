@@ -18,7 +18,7 @@ for(const [i,name] of ['syne','fraunces'].entries()){
  fs.copyFileSync(base+'LICENSE',out+'/'+name+'.txt')
 }
 for(let n=0;n<=6;n++)fs.copyFileSync('project'+n+'.jpg',out+'/project'+n+'.jpg')
-for(const f of ['archive-home.jpg','archive-work.jpg','story.css','story.js','tour.css','tour.js','home-alive.jpg','home-alive-small.jpg','form.webp','dragon-small.png','founder-i.jpg','founder-d.jpg','bulletin-small.png',...Array.from({length:7},(_,i)=>'card'+i+'.jpg'),'mark.png','dare.png','bulletin.png','typography.css','indrajith.jpg','dwarkesh.jpg','contact.js','pages.css','pages.js','skittex.png','style.css','ui.js','1.png','2.png','3.png','4.png'])fs.copyFileSync(f,out+'/'+f)
+for(const f of ['origin.png','archive-home.jpg','archive-work.jpg','story.css','story.js','tour.css','tour.js','home-alive.jpg','home-alive-small.jpg','form.webp','dragon-small.png','founder-i.jpg','founder-d.jpg','bulletin-small.png',...Array.from({length:7},(_,i)=>'card'+i+'.jpg'),'mark.png','dare.png','bulletin.png','typography.css','indrajith.jpg','dwarkesh.jpg','contact.js','pages.css','pages.js','skittex.png','style.css','ui.js','1.png','2.png','3.png','4.png'])fs.copyFileSync(f,out+'/'+f)
 
 fs.writeFileSync(out+'/robots.txt','User-agent: *\nAllow: /\nSitemap: https://skittex.in/sitemap.xml\n')
 const logo=link(0,'<img src="/mark.png" alt="">SKITTEX<b>.</b> <small>STUDIO</small>','logo')
