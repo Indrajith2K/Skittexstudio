@@ -28,9 +28,9 @@ module.exports=({i,services,projects,route,heading,actions,link,crumb,content,d,
  if(i===7)main=`<div class="photo-grid"><div class="photo-set">${bottle}<label>Light position<input type="range" min="10" max="90" value="55" data-light></label></div>
  <div>${h('Product','photography.')}<p>Glass reflects every light in the room. Move the light across this digital bottle study to see how a shadow changes the shape you perceive.</p>
  ${actions(['Amber','Rose','Ice'],'gel')}${jump}</div></div>`
- if(i===8)main=`<div class="arcade"><div>${h('Game','development.')}<p>Our game development service is coming soon. Try our studio prototype while we build it.</p>
+ if(i===8)main=`<div class="arcade"><div>${h('Game','development.')}<p>Financial constraints prevented the release of Home Alive, our Tamil horror game. The date on the original poster was a planned release date. Spark Chase is a separate playable prototype.</p>
  <div class="tool"><small>01　 /　 SPARK CHASE</small><h3>Catch the spark.</h3><p>Tap the star as many times as you can in ten seconds.</p><button class="btn" data-game>Start game ▶</button><output aria-live="polite">Ready</output></div></div>
- <div class="display"><div class="game"><img src="/home-alive.jpg" srcset="/home-alive-small.jpg 768w, /home-alive.jpg 1536w" sizes="(max-width:940px) 85vw, 38vw" width="1536" height="864" alt="Home Alive, a Tamil horror game by IGD Studio. The title appears against a dark forest."><small>HOME ALIVE　 /　 TAMIL HORROR GAME</small></div></div></div>`
+ <div class="display"><div class="game"><img src="/home-alive.jpg" srcset="/home-alive-small.jpg 768w, /home-alive.jpg 1536w" sizes="(max-width:940px) 85vw, 38vw" width="1536" height="864" alt="Original poster for Home Alive, an unreleased Tamil horror game by IGD Studio. The title appears against a dark forest."><small>HOME ALIVE　 /　 UNRELEASED</small></div></div></div>`
  main+=require('./field.cjs')(i,services,route)
  if(i===8)return crumb+main
  const html=content(i,d),tail=html.slice(html.indexOf('</p>')+4)

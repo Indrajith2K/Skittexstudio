@@ -7,7 +7,7 @@ const copy=[
  ['Video Production and Editing in Coimbatore','Play a motion study, scrub the timeline and explore Skittex’s approach to planning, shooting and editing campaign films and social videos.'],
  ['Graphic Design in Coimbatore','Compare poster compositions and see how the same idea changes across formats. Explore print, campaign and digital design by Skittex.'],
  ['Product Photography in Coimbatore','Move a virtual light across a glass bottle, compare colour treatments and plan catalogue, e-commerce or campaign photography with Skittex.'],
- ['Game Development Lab','Explore the Home Alive Tamil horror game poster and play Spark Chase, a ten-second browser prototype. Game development services are coming soon.'],
+ ['Game Development Lab','See the poster for Home Alive, an unreleased Tamil horror game, and play Spark Chase, a ten-second browser prototype. Game development services are coming soon.'],
  ...['Coimbatore','Chennai','Erode'].map((city,n)=>['Web Design for '+city,'Explore website design for '+city+' businesses. '+['Compare travel booking and education enquiry journeys.','Explore mobile enquiry flows and browser tools.','Plan a product catalogue that leads buyers to a specific quote.'][n]]),
  ['Selected Work and Case Studies','Browse seven Skittex case studies covering travel, education, document tools, a photo booth and a shared drawing canvas. Inspect the interfaces at full size.'],
  ['Project Packages','Compare Starter, Creator and Business packages, review deliverables and send your project requirements to Skittex Studio for a tailored quote.'],

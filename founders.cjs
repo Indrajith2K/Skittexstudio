@@ -4,12 +4,12 @@ const archive=[
  [1,'2025 · Founding','He gave it a name.','Indrajith founded Skittex Studio in Coimbatore while he was still a student. There was little money and no dedicated office. Now the hours between classes had to stretch to cover client deadlines, too.','Sketching a dragon in a notebook'],
  [5,'On campus','A different kind of brief.','Indrajith became a student brand ambassador. Alongside making things on a screen, he now had a role representing a brand to other students.','A student ambassador addressing classmates'],
  [2,'Client work','How do you sell a journey?','A photograph can make you want to visit the hills. But how long is the drive? Where do you stop? Building for D2R Holidays meant giving the itinerary as much care as the landscape. Other briefs took us into education and multilingual marketing for manufacturers.','A road through tea estates, a factory and a campus',23],
- [6,'The quiet months','Classes kept going. Work slowed down.','Some opportunities slipped away. With money tight and coursework still due, progress sometimes meant finding a few hours to try an idea again. We kept making small tools of our own.','A tired student at a rainy window'],
+ [6,'The quiet months','Classes kept going. Work slowed down.','Financial constraints kept Indrajith’s Tamil horror game Home Alive from reaching release. With money tight and coursework still due, progress sometimes meant finding a few hours to try an idea again. We kept making small tools of our own.','A tired student at a rainy window'],
  [3,'SnapBooth · V1 to V2','Two million generations.','Pick a strip, get everyone in the frame and strike a pose. That small ritual became SnapBooth. The first version reached two million generations, and that milestone led us to build version two.','Photo strips spilling out of a laptop',27],
  [7,'Kovaipudur · Today','Two desks. One studio.','Today Indrajith and Dwarkesh lead Skittex from Coimbatore. We still make tools for the moments we know well. A PDF won’t fit a form. A teammate needs a whiteboard. And sometimes, everyone just wants a photo together.','Two developers looking out over Coimbatore']
 ]
 const crew=[
- ['i','Indrajith K. U.','CEO & Founder','Direction & production','Indrajith balanced his studies with building Skittex and became a student brand ambassador. His early interest in games took him into storytelling. For Home Alive, he wrote the screenplay, directed and produced the project.',8,'See Home Alive'],
+ ['i','Indrajith K. U.','CEO & Founder','Direction & production','Indrajith balanced his studies with building Skittex and became a student brand ambassador. His early interest in games took him into storytelling. He wrote, directed and produced Home Alive, a Tamil horror game that remained unreleased.',8,'See the original poster'],
  ['d','Dwarkesh','Co-Founder & CTO','Technology & product','Dwarkesh leads the technical side of Skittex. One engineering decision you can try in our own work is how Skidraw handles a first visit. A guest draft opens without an account and stays in the browser.',29,'Explore Skidraw']
 ]
 const chapters=[
@@ -19,7 +19,7 @@ const chapters=[
  ['Application','Get out of the way.','Try this simplified canvas. Draw a line with your mouse or finger, then scroll to see it fly.'],
  ['Motion study','Send the idea on.','For this short motion study, the line from the first sketch becomes a flight path.']
 ]
-const cuts=[['D2R Holidays','Travel · Web','project0.jpg'],['Bulletinn Groups','Education · Web','project1.jpg'],['Skidraw','Digital whiteboard','project6.jpg'],['SnapBooth','Browser photography','project4.jpg'],['Home Alive','Tamil horror · Poster','home-alive.jpg'],['Skittex','Interactive sculpture','form.webp']]
+const cuts=[['D2R Holidays','Travel · Web','project0.jpg'],['Bulletinn Groups','Education · Web','project1.jpg'],['Skidraw','Digital whiteboard','project6.jpg'],['SnapBooth','Browser photography','project4.jpg'],['Home Alive','Unreleased game · Original poster','home-alive.jpg'],['Skittex','Interactive sculpture','form.webp']]
 module.exports=({link,label,works,grid})=>`
 <section id="archive">${label('Our illustrated story · Coimbatore, India')}<h2>It started <em>after class.</em></h2>
 <div class="book"><div class="folio">
@@ -43,7 +43,7 @@ ${crew.map(([id,name,role,craft,body,page,cta])=>`<div hidden class="crew-note" 
 <div class="drawing-copy">${chapters.map(([tag,title,copy],i)=>`<div><small>0${i+1} / ${tag}</small><h3>${title}</h3><p>${copy}</p>${i===4?link(29,'Read the Skidraw case study ↗','btn'):''}</div>`).join('')}</div></div></section>
 <section id="studio-files">${label('Behind the scenes · Git history')}<h2>Open the <em>studio files.</em></h2>
 <div class="old-site"><figure><img loading="lazy" src="/archive-home.jpg" alt="Earlier Skittex homepage"><figcaption>Earlier homepage</figcaption></figure><figure><img loading="lazy" src="/archive-work.jpg" alt="Earlier Skittex work gallery"><figcaption>Earlier portfolio</figcaption></figure></div>
-<details><summary>0a10801　 /　 Home Alive</summary><p>We replaced the temporary game artwork with Indrajith’s original Tamil horror poster. The forest, lettering and production credits belong to the game itself.</p>${link(8,'See the poster ↗')}</details>
+<details><summary>0a10801　 /　 Home Alive</summary><p>The original poster announced a planned release for Home Alive. Financial constraints prevented the release. We kept the poster as a record of the project.</p>${link(8,'See the poster ↗')}</details>
 <details><summary>e68a4a1　 /　 The sculpture</summary><p>We connected the sculpture’s movement to the scroll through the homepage. You can also turn it by hand, choose a finish and save your own poster.</p>${link(0,'Turn the sculpture ↗')}</details>
 <details><summary>62df70e　 /　 A flight path</summary><p>The drawing above becomes a path. We sample 101 points along it and use them to guide the paper plane, so the route changes with every sketch.</p><a href="#drawing-story">Draw another route ↑</a></details></section>
 <section id="principles">${label('Our creative philosophy')}<h2>What earns a <em>place?</em></h2>
