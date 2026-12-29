@@ -31,7 +31,7 @@
 #studio{position:relative}
 .thread{position:absolute;left:-4%;top:0;width:4%;height:100%;pointer-events:none;overflow:visible}
 footer{position:relative}
-footer:before{content:"";position:absolute;bottom:100%;left:-3.5%;height:66px;width:46px;background:#b81e22;mask:url(/mark.png) center/contain no-repeat;clip-path:inset(0 0 var(--unwind,100%));pointer-events:none}
+
 @media(max-width:1050px){.track>small{max-width:19ch}.toys{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
 .track>small{max-width:none;letter-spacing:.04em}
@@ -54,3 +54,5 @@ footer:before{content:"";position:absolute;bottom:100%;left:-3.5%;height:66px;wi
 .sequence{overflow-anchor:none}
 .stage .demo{transform-style:flat;perspective:none}.stage .set{padding:0}.stage[data-n="4"] .set{transform:none;transition:none}.set svg,.wyrm img{pointer-events:none}
 .rig{transition:opacity .7s,transform 1s;transform-origin:center}.stage:not([data-n="0"]) .rig{opacity:0;transform:scale(1.7)}
+.thread{z-index:2}
+.thread-end{position:absolute;bottom:100%;left:calc(-2.33% - 23px);height:66px;width:46px;object-fit:contain;clip-path:inset(0 0 var(--unwind,100%));pointer-events:none}

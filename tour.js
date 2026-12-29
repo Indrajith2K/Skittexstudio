@@ -52,15 +52,18 @@ function layoutTour(){
  updateTour()
 }
 const base=document.querySelector('footer')
-studio.insertAdjacentHTML('beforeend','<svg class="thread" aria-hidden="true" viewBox="0 0 60 1000" preserveAspectRatio="none"><path fill="none" stroke="#cc301f" stroke-width="1.6" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" d="M30 0 C-25 90 95 145 30 245 S95 390 30 490 S95 640 30 740 S90 900 25 1000"/></svg>')
+const endMark=base.querySelector('.logo img').cloneNode()
+endMark.className='thread-end'
+base.append(endMark)
+studio.insertAdjacentHTML('beforeend','<svg class="thread" aria-hidden="true" viewBox="0 0 60 1000" preserveAspectRatio="none"><path fill="none" stroke="#cc301f" stroke-width="1.6" vector-effect="non-scaling-stroke" d="M30 0 C-25 90 95 145 30 245 S95 390 30 490 S95 640 30 740 S90 900 25 1000"/></svg>')
 const thread=studio.querySelector('.thread')
 function updateTour(){
  const top=studio.getBoundingClientRect().top
  const bottom=base.getBoundingClientRect().top
  const remaining=document.documentElement.scrollHeight-scrollY-innerHeight
- const line=Math.max(innerHeight*.77,innerHeight-remaining)
+ const line=Math.max(innerHeight*.77,innerHeight-remaining+120)
  thread.style.height=(bottom-top-64)+'px'
- thread.firstChild.style.strokeDashoffset=1-Math.min(1,Math.max(0,(line-top)/(bottom-top-64)))
+ thread.style.clipPath='inset(0 0 '+Math.max(0,bottom-line-64)+'px)'
  base.style.setProperty('--unwind',quiet.matches?'0%':Math.min(100,Math.max(0,(bottom-line)*100/64))+'%')
  if(!stacked.matches){
  let current=0
