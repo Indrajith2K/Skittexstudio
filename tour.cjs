@@ -32,14 +32,5 @@ ${Array.from({length:90},(_,i)=>`<path fill="#190f1c" transform="translate(${i*1
 </svg>
 <button class="wyrm" aria-label="Catch the dragon" disabled><img src="/mark.png" alt=""></button>
 <button class="cue">Trace the mark ↻</button></article></div>`
-exports.making=link=>`<section id="making"><small>Behind the work　 /　 The making of</small><h2>Inside <em>SnapBooth.</em></h2>
-<div class="reel"><div class="lightbox">
-<svg viewBox="0 0 480 320" role="img" aria-label="Reconstructed sketch of photo strip choices" fill="none" stroke="#592616" stroke-width="2">
-<path d="M32 33L450 29 448 292 28 288Z M30 65L450 62M54 49H99M340 47H423"/>
-${[0,1,2].map(i=>`<g transform="translate(${75+i*128} 84) rotate(${i*4-4})">${Array.from({length:i+2},(_,j)=>`<rect y="${j*144/(i+2)}" width="72" height="${144/(i+2)-5}"/><circle cx="36" cy="${(j+.45)*144/(i+2)}" r="9"/>`).join('')}<path d="M0 159L72 158M0 168L42 167"/></g>`).join('')}
-<ellipse cx="367" cy="169" rx="61" ry="104" stroke="#dc3721" transform="rotate(5 367 169)"/></svg>
-<img hidden loading="lazy" src="/card4.jpg" alt="SnapBooth layout selection screen">
-<img hidden loading="lazy" src="/project4.jpg" alt="Finished SnapBooth website"></div>
-<div class="beats">${[['Count the poses','Two shots or four? The number changes how a group poses. This reconstructed sketch puts that choice first.'],['Show the strip','A list of names leaves too much to guess. Each preview shows the layout, dimensions and number of photos.'],['Step into the booth','Choose from 29 styles in the documented release, then open the camera with a plan for every frame.']].map(([a,b],i)=>`<div><small>0${i+1} / 03</small><h3>${a}</h3><p>${b}</p>${i===2?link(27,'Explore the case study →','btn'):''}</div>`).join('')}</div></div></section>`
 exports.play=link=>`<section id="playground"><small>Open experiments</small><h2>Skittex <em>Playground.</em></h2><div class="toys">
 ${[['Home Alive','/home-alive-small.jpg','View poster & play Spark Chase',null],['SnapBooth','/card4.jpg','Make a photo strip','snapbooth'],['Skidraw','/card6.jpg','Sketch together','skidraw'],['Poster lab','/form.webp','Print the sculpture','']].map(([name,img,action,url],i)=>`<a href="${i===0?'/services/game-development':url?'https://'+url+'.skittex.in/':'#object'}" ${i===3?'id="printLab"':''}><img src="${img}" alt="" loading="lazy"><strong>${name} ↗</strong>${action}</a>`).join('')}</div></section>`

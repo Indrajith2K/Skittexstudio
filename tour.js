@@ -40,41 +40,61 @@ document.querySelector('#printLab').onclick=e=>{
  document.querySelector('.lab').scrollIntoView({block:'center'})
  document.querySelector('#customise').click()
 }
-const frames=[...studio.querySelector('.lightbox').children],beats=[...studio.querySelector('.beats').children]
-const stacked=matchMedia('(max-height:570px),(prefers-reduced-motion:reduce)')
-function layoutTour(){
- frames.forEach((frame,i)=>{
- if(stacked.matches)beats[i].prepend(frame)
- else studio.querySelector('.lightbox').append(frame)
- frame.hidden=false
- })
- studio.querySelector('.lightbox').hidden=stacked.matches
- updateTour()
+
+// Follow the content gutter from Why Skittex to the existing footer mark.
+const why=document.querySelector('#why')
+const landing=document.querySelector('footer .logo img')
+const trail=document.createElement('div')
+trail.className='dragon-trail'
+trail.setAttribute('aria-hidden','true')
+trail.innerHTML='<svg><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'
+const tip=landing.cloneNode()
+trail.append(tip)
+document.body.append(trail)
+const stroke=trail.querySelector('path')
+let origin,finish,edge,dock,queued=false
+function measureTrail(){
+ const body=document.body.getBoundingClientRect()
+ const start=why.getBoundingClientRect()
+ const logo=landing.getBoundingClientRect()
+ origin=start.top-body.top+12
+ finish=logo.top-body.top-origin+logo.height/2
+ dock=logo.left-body.left+logo.width/2
+ edge=(start.left-body.left)*.48
+ trail.style.top=origin+'px'
+ trail.style.height=finish+'px'
+ trail.style.width=(dock+24)+'px'
+ drawTrail()
 }
-const base=document.querySelector('footer')
-const endMark=base.querySelector('.logo img').cloneNode()
-endMark.className='thread-end'
-base.append(endMark)
-studio.insertAdjacentHTML('beforeend','<svg class="thread" aria-hidden="true" viewBox="0 0 60 1000" preserveAspectRatio="none"><path fill="none" stroke="#cc301f" stroke-width="1.6" vector-effect="non-scaling-stroke" d="M30 0 C-25 90 95 145 30 245 S95 390 30 490 S95 640 30 740 S90 900 25 1000"/></svg>')
-const thread=studio.querySelector('.thread')
-function updateTour(){
- const top=studio.getBoundingClientRect().top
- const bottom=base.getBoundingClientRect().top
- const remaining=document.documentElement.scrollHeight-scrollY-innerHeight
- const line=Math.max(innerHeight*.77,innerHeight-remaining+120)
- thread.style.height=(bottom-top-64)+'px'
- thread.style.clipPath='inset(0 0 '+Math.max(0,bottom-line-64)+'px)'
- base.style.setProperty('--unwind',quiet.matches?'0%':Math.min(100,Math.max(0,(bottom-line)*100/64))+'%')
- if(!stacked.matches){
- let current=0
- beats.forEach((beat,i)=>{if(beat.getBoundingClientRect().top<innerHeight*.68)current=i})
- frames.forEach((frame,i)=>{
- if(i===current&&frame.hidden)frame.animate([{opacity:.3,scale:'1.04'},{opacity:1,scale:'1'}],{duration:480})
- frame.hidden=i!==current
- })
+function drawTrail(){
+ queued=false
+ const length=finish-76
+ if(length<1)return
+ const y=quiet.matches?finish:Math.min(finish,innerHeight*.69-trail.getBoundingClientRect().top)
+ trail.hidden=false
+ trail.style.visibility=y>0?'visible':'hidden'
+ const t=Math.max(0,Math.min(1,(y-length)/76))
+ const x=edge+(dock-edge)*t*t*(3-2*t)
+ const size=Math.min(38,edge*1.85+4)
+ const h=size*1.65
+ const end=Math.max(0,y-h/2+6)
+ const swing=edge*.52
+ let path='M'+edge+' 0'
+ for(let a=0;a<length;a+=480){
+  const d=Math.min(480,length-a)
+  path+=' c'+swing+' '+d*.35+' '+(-swing)+' '+d*.65+' 0 '+d
  }
+ path+=' C'+edge+' '+(length+32)+' '+dock+' '+(length+24)+' '+dock+' '+(finish-20)
+ if(stroke.getAttribute('d')!==path)stroke.setAttribute('d',path)
+ stroke.parentNode.style.height=end+'px'
+ tip.style.cssText='width:'+size+'px;height:'+h+'px;left:'+x+'px;top:'+y+'px;opacity:'+(1-t)
+ landing.style.opacity=t
 }
-stacked.onchange=layoutTour
-layoutTour()
-addEventListener('resize',updateTour)
-addEventListener('scroll',updateTour,{passive:true})
+function queueTrail(){
+ if(!queued){queued=true;requestAnimationFrame(drawTrail)}
+}
+new ResizeObserver(measureTrail).observe(document.body)
+addEventListener('scroll',queueTrail,{passive:true})
+addEventListener('resize',measureTrail)
+quiet.addEventListener('change',measureTrail)
+measureTrail()

@@ -18,41 +18,29 @@
 .rolling .pan{transform:translateX(-55px)}
 .rolling .near{transform:translateX(-150px)}
 .rolling .wyrm{left:70%;transition:all 2.6s}
-.reel{display:grid;grid-template-columns:56% 1fr;gap:7%;align-items:start}
-.lightbox{position:sticky;top:24svh;border-radius:22px;overflow:hidden;background:#fae8d7;aspect-ratio:1.5;box-shadow:0 18px 50px #5419191a}
-.lightbox>*{width:100%;height:100%;object-fit:contain}
-.beats>div{min-height:56svh;display:flex;flex-direction:column;justify-content:center;align-items:start}
-.beats h3{margin:14px 0 0}
 .toys{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .toys a{min-width:0;font-size:14px}
 .toys img{width:100%;aspect-ratio:1.54;object-fit:cover;border-radius:16px;transition:transform .5s}
 .toys a:hover img{transform:translateY(-6px)}
 .toys strong{display:block;font-size:clamp(17px,1.6vw,26px);margin:12px 0 5px}
 #studio{position:relative}
-.thread{position:absolute;left:-4%;top:0;width:4%;height:100%;pointer-events:none;overflow:visible}
 footer{position:relative}
 
 @media(max-width:1050px){.track>small{max-width:19ch}.toys{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
 .track>small{max-width:none;letter-spacing:.04em}
 .track button{padding:9px 6px;letter-spacing:0}
-.reel{display:block}
-.lightbox{top:88px;z-index:1;max-height:35svh;margin:auto}
-.beats>div{min-height:68svh;justify-content:end;padding-bottom:7svh}
 .toys a{font-size:12px}
 .set .cue{font-size:12px;padding:9px 14px}
 }
 @media(max-height:570px),(prefers-reduced-motion:reduce){
 .sequence,.sequence .stage{height:auto;position:relative}
 .stage{gap:22px}
-.lightbox{position:static}
-.reel{display:block}
-.beats>div{min-height:auto;margin-block:36px}
-.beats img,.beats svg{width:min(100%,520px);background:#fae8d7;border-radius:18px;margin-bottom:18px}
 }
-@media(prefers-reduced-motion:reduce){.set,.set *,.toys img{transition:none!important}.thread{display:none}}
+@media(prefers-reduced-motion:reduce){.set,.set *,.toys img{transition:none!important}}
 .sequence{overflow-anchor:none}
 .stage .demo{transform-style:flat;perspective:none}.stage .set{padding:0}.stage[data-n="4"] .set{transform:none;transition:none}.set svg,.wyrm img{pointer-events:none}
 .rig{transition:opacity .7s,transform 1s;transform-origin:center}.stage:not([data-n="0"]) .rig{opacity:0;transform:scale(1.7)}
-.thread{z-index:2}
-.thread-end{position:absolute;bottom:100%;left:calc(-2.33% - 23px);height:66px;width:46px;object-fit:contain;clip-path:inset(0 0 var(--unwind,100%));pointer-events:none}
+.dragon-trail{position:absolute;left:0;pointer-events:none;z-index:2;color:#cf2521}
+.dragon-trail svg{display:block;width:100%;overflow:hidden}
+.dragon-trail img{position:absolute;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(0 1px 2px white)}

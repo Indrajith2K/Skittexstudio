@@ -22,8 +22,11 @@ const url=require('url').pathToFileURL(require('path').resolve('preview/index.ht
   }
   assert.match(await page.locator('.cue').textContent(),/5\/5/)
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
-  await page.locator('.beats>div').last().scrollIntoViewIfNeeded()
-  await page.waitForSelector('#making img[src="project4.jpg"]:visible')
+  assert.equal(await page.locator('#making').count(),0)
+  await page.locator('#why').scrollIntoViewIfNeeded()
+  await page.waitForSelector('.dragon-trail:visible')
+  await page.locator('footer').scrollIntoViewIfNeeded()
+  await page.waitForSelector('footer .logo img:visible')
   await page.locator('#printLab').click()
   await page.waitForSelector('.editor:visible')
   assert.deepEqual(errors,[])
