@@ -41,8 +41,8 @@ document.querySelector('#printLab').onclick=e=>{
  document.querySelector('#customise').click()
 }
 
-// Follow the content gutter from Why Skittex to the existing footer mark.
-const why=document.querySelector('#why')
+// Follow the content gutter from the hero to the existing footer mark.
+
 const landing=document.querySelector('footer .logo img')
 const trail=document.createElement('div')
 trail.className='dragon-trail'
@@ -55,9 +55,9 @@ const stroke=trail.querySelector('path')
 let origin,finish,edge,dock,queued=false,track=[]
 function measureTrail(){
  const body=document.body.getBoundingClientRect()
- const start=why.getBoundingClientRect()
+ const start=document.querySelector('main').getBoundingClientRect()
  const logo=landing.getBoundingClientRect()
- origin=start.top-body.top+12
+ origin=18
  finish=logo.top-body.top-origin+logo.height/2
  dock=logo.left-body.left+logo.width/2
  edge=(start.left-body.left)*.48
@@ -65,8 +65,9 @@ function measureTrail(){
  trail.style.height=finish+'px'
  trail.style.width=(dock+24)+'px'
  const length=finish-76
- if(length<1)return
- const bend=Math.min(14,edge*.34)
+ if(length<1){trail.hidden=true;return}
+ trail.hidden=false
+ const bend=Math.min(18,edge*.31)
  const count=Math.max(1,Math.round(length/260))
  track=[]
  let path='M'+edge+' 0'
@@ -82,21 +83,26 @@ function measureTrail(){
  stroke.setAttribute('d',path)
  drawTrail()
 }
+let startTime
 function drawTrail(){
  queued=false
  if(!track.length)return
  const top=trail.getBoundingClientRect().top
- // Sweep through the viewport every two screens, always advancing along the page.
- const travel=Math.max(0,-top/innerHeight)
- const height=innerHeight*(.51-.27*Math.cos(Math.PI*travel))
+ const now=performance.now()
+ startTime??=now
+ const progress=Math.min(1,(now-startTime)/1600)
+ const entry=quiet.matches?1:1-(1-progress)**3
+ const travel=scrollY/innerHeight
+ const height=innerHeight*(quiet.matches ? .24+.48*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight) : .52+.25*Math.sin(travel*3.5))
  const remaining=document.documentElement.scrollHeight-scrollY-innerHeight
- const y=quiet.matches?finish:Math.min(finish,Math.max(height-top,finish-remaining*2))
+ const y=Math.min(finish,Math.max(36+(height-top-36)*entry,finish-remaining*2))
+ if(entry<1)queueTrail()
  trail.style.visibility=y>0?'visible':'hidden'
  const segment=track.find(part=>part.y+part.d>=y)||track.at(-1)
  const u=Math.max(0,Math.min(1,(y-segment.y)/segment.d))
  const x=segment.x+(segment.next-segment.x)*u*u*(3-2*u)
  const t=Math.max(0,1-(finish-y)/48)
- const size=Math.min(38,edge*1.85+4)
+ const size=Math.min(48,edge*1.52+5)
  const h=size*1.65
  stroke.parentNode.style.height=Math.max(0,y-h*.36)+'px'
  tip.style.cssText='width:'+size+'px;height:'+h+'px;left:'+x+'px;top:'+y+'px;opacity:'+(1-t)
