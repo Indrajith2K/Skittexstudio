@@ -77,7 +77,7 @@ buttons.forEach((btn,i)=>{
  btn.setAttribute('aria-label',btn.textContent)
  btn.onclick=()=>{
  const length=sequence.offsetHeight-stage.offsetHeight
- if(length>0)window.scrollTo({top:sequence.offsetTop+(i+.5)*length/5,behavior:'instant'})
+ if(length>0)window.scrollTo({top:(sequence.getBoundingClientRect().top+scrollY)+(i+.5)*length/5,behavior:'instant'})
  show(i)
  }
 })
@@ -90,7 +90,7 @@ function scrollScene(){
  }
  if(!sequence)return
  const length=sequence.offsetHeight-stage.offsetHeight
- if(length>0)show(Math.max(0,Math.min(4,Math.floor(5*(scrollY-sequence.offsetTop)/length))))
+ if(length>0)show(Math.max(0,Math.min(4,Math.floor(5*(scrollY-(sequence.getBoundingClientRect().top+scrollY))/length))))
 }
 header.onfocusin=()=>header.classList.remove('away')
 addEventListener('scroll',scrollScene,{passive:true})

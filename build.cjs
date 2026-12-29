@@ -18,7 +18,7 @@ for(const [i,name] of ['syne','fraunces'].entries()){
  fs.copyFileSync(base+'LICENSE',out+'/'+name+'.txt')
 }
 for(let n=0;n<=6;n++)fs.copyFileSync('project'+n+'.jpg',out+'/project'+n+'.jpg')
-for(const f of ['home-alive.jpg','home-alive-small.jpg','form.webp','dragon-small.png','founder-i.jpg','founder-d.jpg','bulletin-small.png',...Array.from({length:7},(_,i)=>'card'+i+'.jpg'),'mark.png','dare.png','bulletin.png','typography.css','indrajith.jpg','dwarkesh.jpg','contact.js','pages.css','pages.js','skittex.png','style.css','ui.js','1.png','2.png','3.png','4.png'])fs.copyFileSync(f,out+'/'+f)
+for(const f of ['tour.css','tour.js','home-alive.jpg','home-alive-small.jpg','form.webp','dragon-small.png','founder-i.jpg','founder-d.jpg','bulletin-small.png',...Array.from({length:7},(_,i)=>'card'+i+'.jpg'),'mark.png','dare.png','bulletin.png','typography.css','indrajith.jpg','dwarkesh.jpg','contact.js','pages.css','pages.js','skittex.png','style.css','ui.js','1.png','2.png','3.png','4.png'])fs.copyFileSync(f,out+'/'+f)
 
 fs.writeFileSync(out+'/robots.txt','User-agent: *\nAllow: /\nSitemap: https://skittex.in/sitemap.xml\n')
 const logo=link(0,'<img src="/mark.png" alt="">SKITTEX<b>.</b> <small>STUDIO</small>','logo')
@@ -56,22 +56,12 @@ const works=projects.map(([name,desc,url],k)=>`
  <div class="screen" style="--case:${studies.stories[k].tone};--accent:${studies.stories[k].highlight};view-transition-name:skittex${k}">${require("./studio.cjs").art(k)}<div class="browser"><small>● ● ●　 ${url}</small><img src="/card${k}.jpg" width="760" height="494" decoding="async" loading="lazy" alt=""></div><img class="pocket" src="/phone-${k}.jpg" alt="" loading="lazy"></div>
  <div class="caption"><div><small>0${k+1} / ${desc}</small><h3>${name}</h3><p class="project-line">${studies.stories[k].lead}</p><p class="outcome">${studies.stories[k].number} ${studies.stories[k].unit}</p><small class="read-study">Read case study →</small></div><span>→</span></div>
 </a>`)
-const steps=[
- ['Strategy','Start with the','audience.','Who are we talking to? We map out what your customers need to see, understand and do.'],
- ['Identity','Give the brand a','signature.','We pair type, colour and imagery so customers recognise you on a screen, in print or on a shelf.'],
- ['Design','Make the next step','obvious.','We sketch the page, plan the shots and test how your story reads on a phone.'],
- ['Build','Put the pieces in','motion.','We turn layouts into responsive pages, edit the footage and tune the interactions.'],
- ['Launch','Ready for the','real world.','We check links, layouts and forms across screen sizes before handing you the finished work.']
-]
-const processScene=`<div id="studio"><div class="sequence"><div class="stage">
-<div class="track"><small>Inside Skittex</small><div>${steps.map(([label],j)=>`<button data-step="${j}" aria-pressed="${!j}">0${j+1} <span>${label}</span></button>`).join('')}</div></div>
+const tour=require('./tour.cjs')
+const steps=tour.steps
+const processScene=`<div id="studio"><div class="sequence"><div class="stage" data-n="0">
+<div class="track"><small>Inside Skittex · One studio. Many worlds.</small><div>${steps.map(([label],j)=>`<button aria-label="${label}" data-step="${j}" aria-pressed="${!j}">0${j+1} <span>${label}</span></button>`).join('')}</div></div>
 <div class="scene"><div class="notes">${steps.map(([label,a,b,c],j)=>`<div class="note" ${j?'hidden':''}><small>0${j+1} / 05 · ${label}</small><h2>${a} <em>${b}</em></h2><p>${c}</p></div>`).join('')}</div>
-<div class="demo" aria-hidden="true">
-<div class="board">${Array.from({length:20},(_,j)=>'<div><small>0'+(j+1)+'</small><hr><hr><b></b></div>').join('')}</div>
-<div class="type"><small>SKITTEX　 /　 Brand study</small><strong>Aa<em>Aa</em></strong><div>●<b>●</b>●●</div></div>
-<div class="wire"><small>● ● ●　 /　 Layout</small><div></div><div></div><div></div><div></div></div>
-<div class="edit"><img src="/4.png" alt=""><div>▶　 00:04:12　 ━━━━━━━━</div></div>
-<div class="launch"><img loading="lazy" src="/project0.jpg" alt=""><small>●　 LIVE　 /　 D2R Holidays</small></div></div></div>
+${tour.room}</div>
 <div class="meter"></div></div></div>`
 const home=`<div class="hero">
 <div class="pitch">
@@ -98,9 +88,9 @@ ${require('./proof.cjs')(link)}<section id="why"><small>01　 /　 Why Skittex</
 ].map(([i,title,desc,action],j)=>`<div class="case" ${j?'hidden':''}><div><small>${j===3?'Client site':'Studio product'}　 /　 ${projects[i][0]}</small><h3>${title}</h3><p>${desc}</p><a class="btn" target="_blank" rel="noopener" href="https://${projects[i][2]}/">${action} ↗</a> ${link(i+23,"Read case study →","from-case")}</div><img loading="lazy" decoding="async" width="1200" height="780" src="/project${i}.jpg" alt="${projects[i][0]} homepage"></div>`).join('')}
 <div class="chooser">${[6,4,5,0].map((i,j)=>`<button data-case="${j}" aria-pressed="${!j}">${projects[i][0]}</button>`).join('')}</div></div>
 ${row(12,'View all projects')}</section>`+
-processScene+section('02 / Collaboration','What changes <em>for you?</em>',grid(card('One brief across disciplines','Your designer, developer and film team can plan the same launch together. We can frame a product shot for both a widescreen homepage and a vertical reel before the shoot.')+card('A working page to review','Test the layout on your phone. Follow the links, open the menu and try the enquiry flow while there’s still time to change it.'))+row(1,'Meet the founders'))+
+processScene+tour.making(link)+section('02 / Collaboration','What changes <em>for you?</em>',grid(card('One brief across disciplines','Your designer, developer and film team can plan the same launch together. We can frame a product shot for both a widescreen homepage and a vertical reel before the shoot.')+card('A working page to review','Test the layout on your phone. Follow the links, open the menu and try the enquiry flow while there’s still time to change it.'))+row(1,'Meet the founders'))+
 section('03 / Services','What we <em>do.</em>',list)+
-section('04 / Start here','Plan your <em>project.</em>',row(13,'Compare packages')+row(14,'Common questions')+row(15,'Read the studio journal'))+'</div>'
+tour.play(link)+section('04 / Start here','Plan your <em>project.</em>',row(13,'Compare packages')+row(14,'Common questions')+row(15,'Read the studio journal'))+'</div>'
 
 const faq=items=>items.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')
 const contact=require('./contact.cjs')(services)
@@ -135,7 +125,7 @@ pages.forEach((d,i)=>{
 const title=({1:'About Skittex',2:'Our services',12:'Selected work',13:'Project packages',15:'Studio journal',19:'Start a project',20:'FileBoop PDF'})[i]||d.heads[0]
 const meta=require('./metadata.cjs')(i,pages,services,esc)
 let dir=path.join(out,route(i));fs.mkdirSync(dir,{recursive:true})
-let html='<!doctype html><html lang="en"><meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="canonical" href="'+d.url+'"><link rel="icon" type="image/png" href="/mark.png"><link rel="preload" as="font" type="font/woff2" crossorigin href="/syne.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/0.woff2"><link rel="preload" href="/fraunces.woff2" as="font" crossorigin><link rel="stylesheet" href="/style.css">'+(i===0?'':'<link rel="stylesheet" href="/pages.css"><script defer src="/pages.js"></script>'+(i===19?'<script defer src="/contact.js"></script>':''))+'<link rel="stylesheet" href="/typography.css"><script defer src="/ui.js"></script>'+(i===0?'<script defer src="/sculpture.js"></script>':i===1?'<link rel="preload" as="script" fetchpriority="low" href="/emblem.js">' :'')+'<body class="p'+i+'">'+header+'<main id="content" tabindex="-1">'+(i?'<div class="inner">'+(i>=23?studies.render(i-23,projects,link,esc):require('./pages.cjs')({i,d,link,cta,grid,card,route,works,projects,pages,services,esc,body,after,headline,title,content,extra,row,list}))+'</div>':home)+(i===19||i===22?'':require('./studio.cjs').panel(i,services,route))+'</main>'+foot+'</body></html>'
+let html='<!doctype html><html lang="en"><meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<link rel="canonical" href="'+d.url+'"><link rel="icon" type="image/png" href="/mark.png"><link rel="preload" as="font" type="font/woff2" crossorigin href="/syne.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/0.woff2"><link rel="preload" href="/fraunces.woff2" as="font" crossorigin><link rel="stylesheet" href="/style.css">'+(i===0?'':'<link rel="stylesheet" href="/pages.css"><script defer src="/pages.js"></script>'+(i===19?'<script defer src="/contact.js"></script>':''))+'<link rel="stylesheet" href="/typography.css"><script defer src="/ui.js"></script>'+(i===0?'<link rel="stylesheet" href="/tour.css"><script defer src="/tour.js"></script><script defer src="/sculpture.js"></script>':i===1?'<link rel="preload" as="script" fetchpriority="low" href="/emblem.js">' :'')+'<body class="p'+i+'">'+header+'<main id="content" tabindex="-1">'+(i?'<div class="inner">'+(i>=23?studies.render(i-23,projects,link,esc):require('./pages.cjs')({i,d,link,cta,grid,card,route,works,projects,pages,services,esc,body,after,headline,title,content,extra,row,list}))+'</div>':home)+(i===19||i===22?'':require('./studio.cjs').panel(i,services,route))+'</main>'+foot+'</body></html>'
 if(i===0){
  const first=require('esbuild').transformSync(fs.readFileSync('style.css','utf8')+'\n'+fs.readFileSync('typography.css','utf8'),{loader:'css',minify:true}).code
  html=html.replace('<link rel="stylesheet" href="/style.css">','<style>'+first+'</style>').replace('<link rel="stylesheet" href="/typography.css">','')
