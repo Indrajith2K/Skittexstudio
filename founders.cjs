@@ -11,7 +11,7 @@ ${art(0,'a student working on a game after dark')}
 <div>${label('Skittex Studio　 /　 Coimbatore, 2024')}
 <h1>After class,<br><em>one more level.</em></h1>
 <p>In 2024, Indrajith K. U. was a college student in Coimbatore. After class, he taught himself to make games on his laptop. That’s where Skittex began.</p>
-<a href="#morning">Scroll through our story ↓</a> <button data-reel>Watch the reel ▶</button></div></div>
+<button id="play-story">▶　Watch our story</button> <a href="#morning">Read along ↓</a></div></div>
 <div class="passage" id="morning">
 ${art(4,'a student carrying his laptop to college')}
 <div>${label('College life')}<h2>One laptop. <em>Two lives.</em></h2>
@@ -43,5 +43,11 @@ ${art(7,'two developers watching a paper plane fly over Coimbatore')}
 <div class="feature" id="your-idea"><div>${label('Skittex Studio　 /　 Your project')}<h2>What do you want to <em>build?</em></h2><p>Tell us who it’s for and the first thing you want them to do. That’s where we’ll start.</p><div class="jump">${link(19,'Tell us your idea ↗','btn hot')}<button data-reel>Watch the reel ▶</button></div></div>${emblem}</div>
 <details><summary>From the archive　 /　 Earlier Skittex designs</summary><div class="diptych"><img src="/archive-home.jpg" loading="lazy" alt="Former Skittex homepage"><img loading="lazy" src="/archive-work.jpg" alt="Previous studio portfolio"></div><p>Illustrated scenes on this page are AI-generated interpretations of the studio’s story. The portraits, original archival poster and website captures are original material.</p></details>
 </div>
+<dialog id="short-film" aria-label="The story of Skittex"><div class="film-body">
+<div class="film-head"><span>SKITTEX　 /　 OUR STORY</span><button aria-label="Close story" class="film-close">Close ×</button></div>
+<div class="film-frame"></div>
+<div class="film-sub" aria-live="polite"></div>
+<div class="film-controls"><button class="film-toggle">Pause</button><input aria-label="Story position in seconds" type="range" min="0" max="48" step=".1" value="0"><output>0:00 / 0:48</output></div>
+</div></dialog>
 <dialog id="cinema" aria-label="Skittex studio showreel"><div class="cuts">${cuts.map(([name,type,img],i)=>`<div hidden><img data-src="/${img}" alt=""><div><small>0${i+1} / ${type}</small><h3>${name}</h3></div></div>`).join('')}</div>
 <button class="exit-cut" aria-label="Close showreel">Close ×</button><div class="transport"><button aria-label="Previous shot">←</button><button>Pause</button><output></output><button aria-label="Next shot">→</button></div></dialog>`

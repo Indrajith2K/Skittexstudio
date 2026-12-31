@@ -105,15 +105,6 @@
  document.body.append(guide)
  const [jump,pause]=guide.children
  const art=i=>root.querySelector('[data-art="'+i+'"]')
- const overlay=(i,content)=>art(i).insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 768 512" preserveAspectRatio="none">'+content+'</svg>')
- const drops=Array.from({length:68},(_,i)=>'<path d="M'+(415+i*97%400)+' '+(i*137%720-100)+'l-6 25"/>').join('')
- overlay(6,'<g stroke="#ffead0" stroke-width="1.6" opacity=".42">'+drops+'</g>')
- const rain=art(6).querySelector('g')
- overlay(7,'<path d="M135 412 Q370 398 415 253 T587 55" stroke="#fff4cf" stroke-width="4" stroke-dasharray="9 10" fill="none"/>')
- const flight=art(7).querySelector('path')
- overlay(2,'<path d="M322 504 C380 481 521 456 548 421 S337 369 373 340 S567 316 561 306 S456 298 438 278" fill="none" stroke="#fff5cb" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/><circle r="9" fill="#fff9df" stroke="#871c0c" stroke-width="4"/>')
- const road=art(2).querySelector('path'),marker=art(2).querySelector('circle')
- const distance=road.getTotalLength()
  const photo=art(3)
  photo.insertAdjacentHTML('beforeend','<button class="expose">Try the shutter</button>')
  const shutter=photo.querySelector('button')
@@ -155,12 +146,6 @@
   if(paused)return
   const positions=scenes.map(el=>el.getBoundingClientRect())
   const meter=total.getBoundingClientRect()
-  const map=art(2).getBoundingClientRect()
-  if(map.bottom>0&&map.top<h){
-   const point=road.getPointAtLength(distance*clamp((h-map.top)/(h+map.height)))
-   marker.setAttribute('cx',point.x)
-   marker.setAttribute('cy',point.y)
-  }
   if(!counted&&meter.top<h*.94&&meter.bottom>0)count()
   positions.forEach((box,i)=>{
    if(box.top>h+120||box.bottom< -120)return
@@ -172,13 +157,10 @@
    if(el.matches('.diptych,.silence figure,.byline figure'))el.style.clipPath='inset(0 '+(lift*42)+'% 0 0 round 16px)'
   })
   art(0).style.setProperty('--light',.5+.5*Math.cos(scrollY/40))
-  rain.setAttribute('transform','translate(0 '+(90-180*clamp(bounds[3].top/h))+')')
-  flight.style.strokeDashoffset=String(bounds[8].top*.35)
  }
  function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
  function sync(){
   pause.textContent=paused?'Play motion':'Pause motion'
-  marker.style.display=paused?"none":""
   root.classList.toggle("still",paused)
   if(paused){
    scenes.forEach(el=>['opacity','translate','clip-path'].forEach(key=>el.style.removeProperty(key)))
