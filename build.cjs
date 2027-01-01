@@ -162,6 +162,23 @@ pages.forEach((d,i)=>{
 
 
 
+// Fingerprint the heavy startup assets only after building the portable preview.
+const staticDir=path.join(out,'static')
+fs.mkdirSync(staticDir,{recursive:true})
+const assets=new Map()
+for(const name of ['form.webp','syne.woff2','0.woff2','1.woff2','fraunces.woff2','knot.js']){
+ const bytes=fs.readFileSync(path.join(out,name))
+ const hash=require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0,16)
+ const file=hash+'-'+name
+ fs.writeFileSync(path.join(staticDir,file),bytes)
+ assets.set('/'+name,'/static/'+file)
+}
+for(const target of [path.join(out,'style.css'),...pages.map((_,i)=>path.join(out,route(i),'index.html'))]){
+ let text=fs.readFileSync(target,'utf8')
+ for(const [name,url] of assets)text=text.replaceAll('url('+name+')','url('+url+')').replaceAll('"'+name+'"','"'+url+'"')
+ fs.writeFileSync(target,text)
+}
+
 // Serve precompressed text when the hosting layer supports Brotli.
 const zlib=require('node:zlib')
 for(const rel of fs.readdirSync(out,{recursive:true})){

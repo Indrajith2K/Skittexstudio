@@ -14,7 +14,7 @@ const selected=compressed?file+'.br':file
 if(hasVariant)res.setHeader('Vary','Accept-Encoding')
 if(compressed)res.setHeader('Content-Encoding','br')
 const stat=fs.statSync(selected)
-res.setHeader('Cache-Control',ext==='.html'?'no-cache':'public, max-age=3600')
+res.setHeader('Cache-Control',url.startsWith('/static/')?'public, max-age=31536000, immutable':ext==='.html'?'no-cache':'public, max-age=3600')
 res.setHeader('Content-Length',stat.size)
 if(req.method==='HEAD')return res.end()
 fs.createReadStream(selected).pipe(res)
