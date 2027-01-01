@@ -6,7 +6,7 @@ const url=new URL(req.url,'http://localhost').pathname
 const ext=path.extname(url)||'.html'
 const file=path.join(root,url,path.extname(url)?'':'index.html')
 if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end('Page not found')}
-res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.xml':'application/xml','.txt':'text/plain','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'})[ext]||'application/octet-stream')
+res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.xml':'application/xml','.txt':'text/plain','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.mp3':'audio/mpeg'})[ext]||'application/octet-stream')
 const accepts=(req.headers['accept-encoding']||'').split(',').some(entry=>entry.trim()==='br')
 const hasVariant=fs.existsSync(file+'.br')
 const compressed=accepts&&hasVariant

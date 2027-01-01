@@ -3,15 +3,23 @@
  const root=document.querySelector('.memoir'),film=document.querySelector('#short-film')
  const frame=film.querySelector('.film-frame'),caption=film.querySelector('.film-sub')
  const toggle=film.querySelector('.film-toggle'),seek=film.querySelector('input'),time=film.querySelector('output')
+ const voice=film.querySelector('audio'),mute=film.querySelector('.film-mute')
+ let silent=false
+ mute.onclick=()=>{
+  voice.muted=!voice.muted
+  mute.textContent=voice.muted?'Unmute':'Mute'
+  mute.setAttribute('aria-label',mute.textContent+' narration')
+ }
+ voice.onended=()=>{elapsed=48;render();play(false)}
  const shots=[
- [0,'In 2024, Indrajith was a student in Coimbatore. After class, he taught himself to make games.'],
- [4,'One laptop went everywhere with him. College assignments by day, coding by night.'],
- [1,'In 2025, he started Skittex Studio while still in college. His first office was his desk.'],
- [5,'On campus, Indrajith became a Google Student Ambassador. After class, he worked on Skittex.'],
- [6,'He wrote, directed and produced Home Alive. There wasn’t enough money to release the game.'],
- [2,'For D2R Holidays, we built a website that helps travellers plan each day of their trip.'],
- [3,'People made two million photo strips with SnapBooth. That inspired us to build version two.'],
- [7,'Today, Indrajith and Dwarkesh lead Skittex together. We design brands, build software and make films.']
+ [0,"In Coimbatore, a college student named Indrajith started making games after class."],
+ [4,"One laptop went everywhere with him. College work by day, coding by night."],
+ [1,"In 2025, while still in college, he founded Skittex Studio."],
+ [5,"He became a Google Student Ambassador, while building a brand of his own."],
+ [6,"His game, Home Alive, never made it to launch. The money just wasn’t there."],
+ [2,"For D2R Holidays, the team built a website to help people plan their trips."],
+ [3,"Two million photo strips later, it was time for SnapBooth version two."],
+ [7,"Today, Indrajith and Dwarkesh lead Skittex together. What shall we build with you?"]
  ]
  const art=shots.map(([id])=>root.querySelector('[data-art="'+id+'"]'))
  const cream='#ffe8aa',red='#be371c',dark='#211718',pi=Math.PI
@@ -144,7 +152,7 @@
   if(film.open?!playing:(!visible.size||root.classList.contains('still')||document.querySelector('#cinema').open))return
   if(now-last>=40){
    if(film.open){
-    elapsed=Math.min(48,elapsed+(now-last)/1000)
+    elapsed=silent?Math.min(48,elapsed+(now-last)/1000):Math.min(48,voice.currentTime)
     render()
     if(elapsed>=48){playing=false;toggle.textContent='Replay'}
    }else visible.forEach(i=>paint(layers[i],shots[i][0],(now/1000)%6))
@@ -163,7 +171,19 @@
  art.forEach(el=>observer.observe(el))
  new MutationObserver(wake).observe(root,{attributes:true,attributeFilter:['class']})
  document.querySelector('#cinema').addEventListener('close',wake)
- function play(value){playing=value;toggle.textContent=value?'Pause':'Play';wake()}
+ function play(value){
+  playing=value
+  toggle.textContent=value?'Pause':elapsed>=48?'Replay':'Play'
+  if(!value)voice.pause()
+  else if(!silent){
+   if(Math.abs(voice.currentTime-elapsed)>.05)voice.currentTime=elapsed
+   voice.play().catch(err=>{
+    if(err.name==='AbortError'||!playing)return
+    silent=true;mute.disabled=true;mute.textContent='Captions only'
+   })
+  }
+  wake()
+ }
  document.querySelector('#play-story').onclick=()=>{
   film.showModal()
   elapsed=0;scene=-1
@@ -172,7 +192,7 @@
   render();play(true)
  }
  toggle.onclick=()=>{if(elapsed===48)elapsed=0;play(!playing)}
- seek.oninput=()=>{elapsed=Number(seek.value);render();wake()}
+ seek.oninput=()=>{elapsed=Number(seek.value);voice.currentTime=elapsed;render();wake()}
  film.querySelector('.film-close').onclick=()=>film.close()
  film.onclose=()=>play(false)
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&film.open)play(false);else wake()})
