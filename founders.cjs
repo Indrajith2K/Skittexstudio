@@ -44,7 +44,7 @@ ${art(7,'two developers watching a paper plane fly over Coimbatore')}
 <details><summary>From the archive　 /　 Earlier Skittex designs</summary><div class="diptych"><img src="/archive-home.jpg" loading="lazy" alt="Former Skittex homepage"><img loading="lazy" src="/archive-work.jpg" alt="Previous studio portfolio"></div><p>Illustrated scenes on this page are AI-generated interpretations of the studio’s story. The portraits, original archival poster and website captures are original material.</p></details>
 </div>
 <dialog id="short-film" aria-label="The story of Skittex"><div class="film-body">
-<div class="film-head"><span>SKITTEX</span><audio src="/story-en.mp3" preload="none"></audio><button class="film-mute" aria-label="Mute narration">Mute</button><button aria-label="Close story" class="film-close">Close ×</button></div>
+<div class="film-head"><span>SKITTEX</span><audio src="/story-en.mp3?v=2" preload="none"></audio><button class="film-mute" aria-label="Mute narration">Mute</button><button aria-label="Close story" class="film-close">Close ×</button></div>
 <div class="film-frame"></div>
 <div class="film-sub" aria-live="polite"></div>
 <div class="film-controls"><button class="film-toggle">Pause</button><input aria-label="Story position in seconds" type="range" min="0" max="48" step=".1" value="0"><output>0:00 / 0:48</output></div>

@@ -12,14 +12,14 @@
  }
  voice.onended=()=>{elapsed=48;render();play(false)}
  const shots=[
- [0,"In Coimbatore, a college student named Indrajith started making games after class."],
- [4,"One laptop went everywhere with him. College work by day, coding by night."],
- [1,"In 2025, while still in college, he founded Skittex Studio."],
- [5,"He became a Google Student Ambassador, while building a brand of his own."],
- [6,"His game, Home Alive, never made it to launch. The money just wasn’t there."],
- [2,"For D2R Holidays, the team built a website to help people plan their trips."],
- [3,"Two million photo strips later, it was time for SnapBooth version two."],
- [7,"Today, Indrajith and Dwarkesh lead Skittex together. What shall we build with you?"]
+ [0,"Whoa! What would you build with one laptop and a few hours after class?"],
+ [4,"In Coimbatore, Indrajith started with games. He’d code long after his homework was done."],
+ [1,"Then, in 2025, he started Skittex Studio. And yes, he was still in college!"],
+ [5,"He even became a Google Student Ambassador. Imagine juggling all that!"],
+ [6,"Then came Home Alive. We had a release date, but couldn’t afford to launch."],
+ [2,"So we kept building. We helped travellers plan their next adventure with D2R Holidays."],
+ [3,"And SnapBooth? Two million photo strips! That’s what took us to version two."],
+ [7,"Today, Indrajith and Dwarkesh lead Skittex. So, what should we build together?"]
  ]
  const art=shots.map(([id])=>root.querySelector('[data-art="'+id+'"]'))
  const cream='#ffe8aa',red='#be371c',dark='#211718',pi=Math.PI
