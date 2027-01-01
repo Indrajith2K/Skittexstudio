@@ -392,3 +392,14 @@ main:focus{outline:none}
  h1 em,h2 em,.launchpad h2 em{background:none;-webkit-text-fill-color:currentColor}
  button[aria-pressed=true]{outline:2px solid Highlight}
 }
+.plan-price{display:grid;gap:6px;margin:8px 0 16px}
+.plan-price strong{font-size:clamp(24px,2.3vw,42px);line-height:1.15;letter-spacing:-.05em;color:#8e2a19}
+.live .snap-count{font:700 11px Manrope;letter-spacing:0;color:#902613;background:#ffe4c0;padding:3px 6px;border-radius:8px;white-space:nowrap;display:inline-block}
+.snap-proof{background:linear-gradient(115deg,#361816,#972514 68%,#dd5224);color:white;padding:clamp(24px,4vw,64px);border-radius:26px;display:flex;justify-content:space-between;align-items:center;gap:24px;margin:18px 0 34px}
+.snap-proof h2{font-size:clamp(38px,5vw,82px);margin:14px 0}
+.snap-proof h2 em{color:#ffdda8;-webkit-text-fill-color:#ffdda8;background:none}
+.snap-proof p,.snap-proof small{color:#ffecdc}
+.snap-proof>div+div{display:grid;text-align:center;gap:20px;flex:none}
+.snap-proof .btn{background:white;color:#381811}
+@media(max-width:900px){.snap-proof{display:block}.snap-proof>div+div{margin-top:22px;text-align:left;justify-items:start}}
+@media(max-width:600px){.live .snap-count{display:none}}

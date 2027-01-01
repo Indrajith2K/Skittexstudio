@@ -10,7 +10,7 @@ const copy=[
  ['Game Development Lab','See the poster for Home Alive, an unreleased Tamil horror game, and play Spark Chase, a ten-second browser prototype. Game development services are coming soon.'],
  ...['Coimbatore','Chennai','Erode'].map((city,n)=>['Web Design for '+city,'Explore website design for '+city+' businesses. '+['Compare travel booking and education enquiry journeys.','Explore mobile enquiry flows and browser tools.','Plan a product catalogue that leads buyers to a specific quote.'][n]]),
  ['Selected Work and Case Studies','Browse seven Skittex case studies covering travel, education, document tools, a photo booth and a shared drawing canvas. Inspect the interfaces at full size.'],
- ['Project Packages','Compare Starter, Creator and Business packages, review deliverables and send your project requirements to Skittex Studio for a tailored quote.'],
+ ['Project Packages','Starter from ₹6,999 and Creator from ₹14,999. Discuss your Business package with Skittex Studio for a custom quote.'],
  ['Frequently Asked Questions','Search answers about selecting a design studio, website development and project planning. Contact Skittex in Coimbatore for a specific brief.'],
  ['Studio Journal','Read practical notes on website budgets, choosing a design studio, e-commerce photography and the launch of FileBoop PDF.'],
  ['Choosing a Web Design Company in Coimbatore','Use live work, mobile usability and maintenance questions to compare web design companies in Coimbatore before signing a brief.'],

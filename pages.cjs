@@ -38,7 +38,7 @@ module.exports=({i,d,link,cta,grid,card,route,works,projects,pages,services,esc,
  if(i===12)return crumb+heading('Selected','work.')+'<p>Two client websites and five tools we built in the studio. Follow a project from its first design question to the working interface.</p>'+actions(['All projects','Client sites','Studio tools'],'filter')+'<output class="work-count" aria-live="polite">7 projects</output>'+grid(works.join(''))+require('./proof.cjs')(link)
  if(i===13){
  const html=content(i,d)
- return crumb+heading('Choose your','scope.')+html.replace('<div class="grid">',actions(['Compare all','Essentials','Content launch','Full brand'],'plan')+'<div class="grid">')
+ return crumb+heading('Project','pricing.')+html.replace('<div class="grid">',actions(['Compare all','Starter','Creator','Business'],'plan')+'<div class="grid">')
  }
  if(i===14)return crumb+heading('Common','questions.')+search('Search questions and answers')+content(i,d)+row(19,'Ask the studio')
  if(i===15)return crumb+heading('Studio','journal.')+search('Find an article')+'<div class="journal">'+tags.map((k,j)=>link(k,`<div class="cover cover${j}">${j===3?'<img src="/1.png" alt="">':j===2?'<strong>₹</strong>':img(j===0?5:0)}</div><div>${label(topics[j])}<h3>${pages[k].heads[0]} ↗</h3></div>`,'post')).join('')+'</div>'

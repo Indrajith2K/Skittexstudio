@@ -5,7 +5,7 @@
   const params = new URLSearchParams(location.search)
   const plan = params.get('plan')
   if (['Starter','Creator','Business'].includes(plan)) {
-    message.value = 'I am interested in the ' + plan + ' package. '
+    message.value = plan === 'Business' ? 'I would like a custom quote for the Business package. ' : 'I am interested in the ' + plan + ' package. '
   }
   const selected = params.get('service')
   if (selected && [...service.options].some(option => option.value === selected)) {
