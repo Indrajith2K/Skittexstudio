@@ -3,16 +3,8 @@
  const root=document.querySelector('.memoir'),film=document.querySelector('#short-film')
  const frame=film.querySelector('.film-frame'),caption=film.querySelector('.film-sub')
  const toggle=film.querySelector('.film-toggle'),seek=film.querySelector('input'),time=film.querySelector('output')
- const voice=film.querySelector('audio'),mute=film.querySelector('.film-mute')
- let silent=false
- mute.onclick=()=>{
-  voice.muted=!voice.muted
-  mute.textContent=voice.muted?'Unmute':'Mute'
-  mute.setAttribute('aria-label',mute.textContent+' narration')
- }
- voice.onended=()=>{elapsed=48;render();play(false)}
  const shots=[
- [0,"Whoa! What would you build with one laptop and a few hours after class?"],
+ [0,"What would you build with one laptop and a few hours after class?"],
  [4,"In Coimbatore, Indrajith started with games. He’d code long after his homework was done."],
  [1,"Then, in 2025, he started Skittex Studio. And yes, he was still in college!"],
  [5,"He even became a Google Student Ambassador. Imagine juggling all that!"],
@@ -152,7 +144,7 @@
   if(film.open?!playing:(!visible.size||root.classList.contains('still')||document.querySelector('#cinema').open))return
   if(now-last>=40){
    if(film.open){
-    elapsed=silent?Math.min(48,elapsed+(now-last)/1000):Math.min(48,voice.currentTime)
+    elapsed=Math.min(48,elapsed+(now-last)/1000)
     render()
     if(elapsed>=48){playing=false;toggle.textContent='Replay'}
    }else visible.forEach(i=>paint(layers[i],shots[i][0],(now/1000)%6))
@@ -174,14 +166,6 @@
  function play(value){
   playing=value
   toggle.textContent=value?'Pause':elapsed>=48?'Replay':'Play'
-  if(!value)voice.pause()
-  else if(!silent){
-   if(Math.abs(voice.currentTime-elapsed)>.05)voice.currentTime=elapsed
-   voice.play().catch(err=>{
-    if(err.name==='AbortError'||!playing)return
-    silent=true;mute.disabled=true;mute.textContent='Captions only'
-   })
-  }
   wake()
  }
  document.querySelector('#play-story').onclick=()=>{
@@ -192,7 +176,7 @@
   render();play(true)
  }
  toggle.onclick=()=>{if(elapsed===48)elapsed=0;play(!playing)}
- seek.oninput=()=>{elapsed=Number(seek.value);voice.currentTime=elapsed;render();wake()}
+ seek.oninput=()=>{elapsed=Number(seek.value);render();wake()}
  film.querySelector('.film-close').onclick=()=>film.close()
  film.onclose=()=>play(false)
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&film.open)play(false);else wake()})
