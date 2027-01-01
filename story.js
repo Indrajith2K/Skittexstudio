@@ -110,16 +110,21 @@
  const shutter=photo.querySelector('button')
  const total=root.querySelector('.booth strong')
  const formatter=new Intl.NumberFormat('en-US')
- let paused=motion.matches,counted=false,countFrame=0,queued=false,timer
+ let paused=motion.matches,counted=false,countFrame=0,countDeadline,queued=false,timer
  function count(){
   counted=true
   const start=performance.now()
-  function tick(now){
-   const progress=paused?1:Math.min(1,(now-start)/1450)
+  function tick(){
+   const progress=paused?1:Math.min(1,(performance.now()-start)/1450)
    total.textContent=formatter.format(Math.round(2000000*(1-(1-progress)**3)))
    if(progress<1)countFrame=requestAnimationFrame(tick)
   }
   cancelAnimationFrame(countFrame)
+  clearTimeout(countDeadline)
+  countDeadline=setTimeout(()=>{
+   cancelAnimationFrame(countFrame)
+   total.textContent=formatter.format(2000000)
+  },1450)
   countFrame=requestAnimationFrame(tick)
  }
  shutter.onclick=()=>{
@@ -135,28 +140,41 @@
  }
  const scenes=[...root.querySelectorAll('.passage,.interlude,.diptych,.aside-copy,.silence>div,.silence figure,.byline figure,.memoir>.scene-print')]
  const clamp=x=>Math.min(1,Math.max(0,x))
+ const intro=art(0)
+ const nearby=new Set()
+ const observeScenes=new IntersectionObserver(entries=>{
+  for(const e of entries){
+   if(e.isIntersecting)nearby.add(e.target)
+   else nearby.delete(e.target)
+  }
+  queue()
+ },{rootMargin:'240px 0px'})
+ scenes.forEach(el=>observeScenes.observe(el))
  function update(){
   queued=false
   const h=innerHeight
   const bounds=chapters.map(el=>el.getBoundingClientRect())
+  // Read geometry before changing any styles so the page lays out only once.
+  const active=Array.from(nearby)
+  const positions=paused?[]:active.map(el=>el.getBoundingClientRect())
+  const meter=paused||counted?null:total.getBoundingClientRect()
   const index=bounds.reduce((result,r,i)=>r.top<h*.46?i:result,0)
   if(jump!==document.activeElement)jump.selectedIndex=index
   guide.hidden=(bounds[0].top>0||bounds.at(-1).top<h*.65)&&!guide.contains(document.activeElement)
   guide.style.setProperty('--read',clamp((h*.46-bounds[0].top)/(bounds.at(-1).top-bounds[0].top)))
   if(paused)return
-  const positions=scenes.map(el=>el.getBoundingClientRect())
-  const meter=total.getBoundingClientRect()
-  if(!counted&&meter.top<h*.94&&meter.bottom>0)count()
+
+  if(meter&&meter.top<h*.94&&meter.bottom>0)count()
   positions.forEach((box,i)=>{
    if(box.top>h+120||box.bottom< -120)return
    const t=clamp((h-box.top)/Math.min(340,h*.4))
    const lift=(1-t)**2
-   const el=scenes[i]
+   const el=active[i]
    el.style.translate='0 '+(lift*42)+'px'
    el.style.opacity=1-lift*.68
    if(el.matches('.diptych,.silence figure,.byline figure'))el.style.clipPath='inset(0 '+(lift*42)+'% 0 0 round 16px)'
   })
-  art(0).style.setProperty('--light',.5+.5*Math.cos(scrollY/40))
+  if(bounds[0].bottom>0)intro.style.setProperty('--light',.5+.5*Math.cos(scrollY/40))
  }
  function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}
  function sync(){

@@ -1,7 +1,8 @@
 const fs=require('fs'),path=require('path'),out='dist'
 if(fs.existsSync('.env.local'))process.loadEnvFile('.env.local')
 fs.mkdirSync(out,{recursive:true})
-require('esbuild').buildSync({entryPoints:['motion.js','emblem.js','sculpture.js','knot.js'],bundle:true,minify:true,outdir:out})
+require('esbuild').buildSync({entryPoints:['metrics.js','motion.js','emblem.js','sculpture.js','knot.js'],bundle:true,minify:true,outdir:out})
+require('node:child_process').execFileSync(process.execPath,['responsive-images.cjs'],{stdio:'inherit'})
 const pages=require('./content/pages.json').slice()
 const route=i=>new URL(pages[i].url).pathname
 const link=(i,label,cls='')=>'<a class="'+cls+'" href="'+route(i)+'">'+label+'</a>'
@@ -132,6 +133,9 @@ if(i===0){
  html=html.replace('<link rel="stylesheet" href="/style.css">','<style>'+first+'</style>').replace('<link rel="stylesheet" href="/typography.css">','')
 }
 if(i===0)html=html.replace('<meta name="viewport"','<script>if(location.protocol!=="file:"&&window.Worker&&HTMLCanvasElement.prototype.transferControlToOffscreen){try{window.studioWorker=new Worker("/knot.js")}catch{}}if(!location.hash&&!history.state&&performance.getEntriesByType("navigation")[0]?.type==="navigate")document.documentElement.classList.add("boot");setTimeout(()=>document.documentElement.classList.remove("boot"),4000)</script><meta name="viewport"')
+html=html.replace(/(src|data-src)="\/(origin|campus|home-alive-story|dragon-small|skittex)\.png"/g,'$1="/$2.webp"')
+ .replace(/src="\/(project\d)\.jpg"/g,'src="/$1.jpg" srcset="/$1.avif 720w, /$1.jpg 1200w" sizes="(max-width:760px) 94vw, (max-width:1024px) 80vw, 70vw"')
+ .replace('</body>','<script defer src="/metrics.js"></script></body>')
 if(i===22)html=html.replace('<title>', '<meta name="robots" content="noindex,nofollow"><title>');fs.writeFileSync(dir+'/index.html',html)
 })
 
@@ -148,7 +152,7 @@ pages.forEach((d,i)=>{
  const [slug,query]=value.split('?'),j=pages.findIndex((_,k)=>route(k)===slug)
  return key+'="'+(j<0?slug.slice(1):file(j))+(query?'?'+query:'')+'"'
  })
- fs.writeFileSync(offline+'/'+file(i),html.replaceAll('url(/','url(').replaceAll('/home-alive-', 'home-alive-').replace(', /home-alive.jpg',', home-alive.jpg'))
+ fs.writeFileSync(offline+'/'+file(i),html.replaceAll('srcset="/project','srcset="project').replaceAll(', /project',', project').replaceAll('url(/','url(').replaceAll('/home-alive-', 'home-alive-').replace(', /home-alive.jpg',', home-alive.jpg'))
 })
 
 

@@ -403,3 +403,21 @@ main:focus{outline:none}
 .snap-proof .btn{background:white;color:#381811}
 @media(max-width:900px){.snap-proof{display:block}.snap-proof>div+div{margin-top:22px;text-align:left;justify-items:start}}
 @media(max-width:600px){.live .snap-count{display:none}}
+
+@media(pointer:coarse){
+ header #menu{min-width:44px;min-height:44px}
+ button,summary,.btn,nav a{touch-action:manipulation}
+ .transport button,.switch button,.chooser button{min-height:44px}
+ input,textarea,select{font-size:max(16px,1em)}
+ #content :is(h1,h2,h3,p){overflow-wrap:break-word}
+}
+:is(.scene-sleep,.scene-sleep *,.scene-sleep *:before,.scene-sleep *:after){animation-play-state:paused!important}
+
+/* Reserve space for distant chapters without containing the sticky tour itself. */
+@supports(content-visibility:auto){
+ .p0 .defer-chapter{content-visibility:auto;contain-intrinsic-block-size:auto 650px}
+ .p0 #why.defer-chapter{contain-intrinsic-block-size:auto 1240px}
+ .p0 #studio>section:nth-of-type(2).defer-chapter{contain-intrinsic-block-size:auto 850px}
+ .p0 footer.defer-chapter{contain-intrinsic-block-size:auto 200px}
+ @media print{.p0 .defer-chapter{content-visibility:visible}}
+}

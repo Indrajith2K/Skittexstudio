@@ -2,8 +2,11 @@ const {chromium}=require('playwright-core')
 const fs=require('fs'),server=require('./server.cjs')
 server.listen(0,'127.0.0.1',async()=>{
  const rows=[]
+ const profiles=process.argv[4]==='slow'
+  ? [['slow-phone',360,800,6,1.6,150]]
+  : [['phone',390,844,4,4,100],['tablet',768,1024,2,10,50],['desktop',1440,900,1,30,20]]
  try{
- for(let n=0;n<Number(process.argv[3]||1);n++)for(const [profile,width,height,rate,mbps,rtt] of [['phone',390,844,4,4,100],['tablet',768,1024,2,10,50],['desktop',1440,900,1,30,20]]){
+ for(let n=0;n<Number(process.argv[3]||1);n++)for(const [profile,width,height,rate,mbps,rtt] of profiles){
  const b=await chromium.launch({channel:'chrome'})
  try{
  const p=await b.newPage({viewport:{width,height},deviceScaleFactor:rate===1?1:2,isMobile:rate>1,hasTouch:rate>1})
@@ -22,7 +25,7 @@ server.listen(0,'127.0.0.1',async()=>{
  })).observe({type,buffered:true})
  })
  await p.goto('http://127.0.0.1:'+server.address().port+'/')
- await p.waitForSelector('.lab.ready',{timeout:15000})
+ await p.waitForSelector('.lab.ready',{timeout:30000})
  await p.waitForTimeout(1200)
  const row=await p.evaluate(()=>({...m,dom:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd|0,worker:document.querySelector('.lab').dataset.mode,fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,overflow:document.documentElement.scrollWidth>innerWidth}))
  await p.locator('[data-finish="1"]').click()

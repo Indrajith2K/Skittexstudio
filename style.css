@@ -1,5 +1,5 @@
 @font-face{font-family:Manrope;font-display:swap;src:url(/0.woff2);font-weight:200 800}
-@font-face{font-family:Instrument;src:url(/1.woff2);font-style:italic}
+@font-face{font-family:Instrument;font-display:swap;src:url(/1.woff2);font-style:italic}
 *{box-sizing:border-box}
 :root{--orange:#ff702f;--line:#ffffff22;color-scheme:dark;scroll-behavior:smooth}
 body{margin:0;background:#0d0c10;color:#f7f3ee;font:500 16px Manrope,Arial,sans-serif;letter-spacing:-.025em}

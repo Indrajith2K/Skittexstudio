@@ -118,7 +118,7 @@
   }
   c.restore()
  }
- const visible=new Set(),layers=art.map(layer)
+ const visible=new Set(),layers=[]
  const player=layer(frame),picture=document.createElement('img')
  picture.alt='';frame.prepend(picture)
  let elapsed=0,playing=false,scene=-1,raf=0,last=0
@@ -156,7 +156,10 @@
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
    const i=art.indexOf(e.target)
-   if(e.isIntersecting)visible.add(i);else visible.delete(i)
+   if(e.isIntersecting){
+    layers[i]??=layer(e.target)
+    visible.add(i)
+   }else visible.delete(i)
   })
   wake()
  })

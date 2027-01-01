@@ -8,3 +8,5 @@ cold-*.json
 perf-*.json
 *-check.jpg
 accessibility-results.json
+
+responsive-results.json

@@ -1,3 +1,23 @@
+// Release containment before the chapter enters view so shadows and hover lifts stay intact.
+if(document.documentElement.classList.contains('boot')&&CSS.supports('content-visibility:auto')){
+ const chapters=document.querySelectorAll('#why,#studio>section,.p0 main>.launchpad,footer')
+ const prepare=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   entry.target.classList.remove('defer-chapter')
+   prepare.unobserve(entry.target)
+  }
+ },{rootMargin:'480px 0px'})
+ for(const el of chapters){
+  el.classList.add('defer-chapter')
+  prepare.observe(el)
+ }
+ function revealChapters(){
+  prepare.disconnect()
+  chapters.forEach(el=>el.classList.remove('defer-chapter'))
+ }
+ addEventListener('hashchange',revealChapters,{once:true})
+ addEventListener('beforeprint',revealChapters,{once:true})
+}
 const menu=document.querySelector('#menu'),nav=document.querySelector('nav')
 function toggle(open){
  nav.classList.toggle('show',open)
@@ -21,14 +41,15 @@ if(/^p(9|10|11)$/.test(document.body.className))links[2].setAttribute('aria-curr
 const active=nav.querySelector('[aria-current]')
 function underline(link){
  if(compact.matches)return
- nav.style.setProperty('--left',(link?.offsetLeft||0)+'px')
- nav.style.setProperty('--width',(link?.offsetWidth||0)+'px')
+ const left=link?.offsetLeft||0,width=link?.offsetWidth||0
+ nav.style.setProperty('--left',left+'px')
+ nav.style.setProperty('--width',width+'px')
 }
 function arrange(){
  toggle(false)
  if(compact.matches)header.append(nav)
- else header.insertBefore(nav,header.querySelector('.btn'))
- underline(active)
+ else if(nav.previousElementSibling!==header.querySelector('.logo'))header.insertBefore(nav,header.querySelector('.btn'))
+ requestAnimationFrame(()=>underline(active))
 }
 arrange()
 compact.addEventListener('change',arrange)
@@ -61,6 +82,7 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('click',e=>{if(!header.contains(e.target))toggle(false)})
 const sequence=document.querySelector('.sequence'),stage=document.querySelector('.stage')
+const notes=document.querySelectorAll('.note')
 const buttons=[...document.querySelectorAll('[data-step]')]
 function show(n){
  if(!stage||stage.dataset.n===String(n))return
@@ -70,7 +92,7 @@ function show(n){
  stage.style.setProperty('--progress',(n+1)*20+'%')
  buttons.forEach((b,i)=>{
  b.setAttribute('aria-pressed',n===i)
- document.querySelectorAll('.note')[i].hidden=n!==i
+ notes[i].hidden=n!==i
  })
 }
 buttons.forEach((btn,i)=>{
@@ -82,20 +104,28 @@ buttons.forEach((btn,i)=>{
  }
 })
 document.querySelectorAll('.board>div').forEach((el,i)=>el.style.animationDelay=i*23+'ms')
+let nearSequence=false,scrollFrame=0
+if(sequence)new IntersectionObserver(([entry])=>{
+ nearSequence=entry.isIntersecting
+ if(nearSequence)scrollScene()
+},{rootMargin:'200px'}).observe(sequence)
+function scheduleScene(){
+ if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;scrollScene()})
+}
 let last=0
 function scrollScene(){
  if(Math.abs(scrollY-last)>6){
  header.classList.toggle('away',scrollY>last&&scrollY>100&&!nav.classList.contains('show')&&!header.matches(':focus-within'))
  last=scrollY
  }
- if(!sequence)return
+ if(!sequence||!nearSequence)return
  const length=sequence.offsetHeight-stage.offsetHeight
- if(length>0)show(Math.max(0,Math.min(4,Math.floor(5*(scrollY-(sequence.getBoundingClientRect().top+scrollY))/length))))
+ if(length>0)show(Math.max(0,Math.min(4,Math.floor(-5*sequence.getBoundingClientRect().top/length))))
 }
 header.onfocusin=()=>header.classList.remove('away')
-addEventListener('scroll',scrollScene,{passive:true})
-addEventListener('resize',scrollScene)
-scrollScene()
+addEventListener('scroll',scheduleScene,{passive:true})
+addEventListener('resize',scheduleScene)
+scheduleScene()
 if (!CSS.supports("animation-timeline: view()")) {
 const observer=new IntersectionObserver(entries=>{
  entries.forEach(({target,isIntersecting})=>{
@@ -149,7 +179,15 @@ document.querySelectorAll('.launchpad').forEach(panel=>{
   script.onload=()=>{host.removeEventListener('click',queue);pending?.click()}
   script.onerror=()=>{host.removeEventListener('click',queue);host.querySelectorAll('button').forEach(b=>b.disabled=true)}
   const mount=()=>{if(!script.isConnected)document.head.append(script)}
-  requestAnimationFrame(()=>requestAnimationFrame(mount))
+  new IntersectionObserver(([entry],observer)=>{
+   if(entry.isIntersecting){observer.disconnect();mount()}
+  },{rootMargin:'500px'}).observe(host)
   host.addEventListener('pointerdown',mount,{once:true})
  }
 }
+
+// Pause only repeating decorative motion. Keep scroll timelines and entrances intact.
+const decoration=new IntersectionObserver(entries=>{
+ for(const e of entries)e.target.classList.toggle('scene-sleep',!e.isIntersecting)
+},{rootMargin:'160px'})
+document.querySelectorAll('.demo,.lab,.launchpad,.visual,.screen').forEach(el=>decoration.observe(el))

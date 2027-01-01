@@ -5,6 +5,12 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)')
 let paused=motion.matches,visible=true,angle=.18,rx=.23,ry=-.26,targetX=rx,targetY=ry,drag,finish=0,last=0,id
 const colors=['#c62c10','#d47f0a','#282827']
 
+// Keep mesh, shaders and poster resolution intact. Limit only excess pixel density.
+const constrained=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4
+function resolution(){
+ const density=constrained?1.4:1.7
+ return Math.max(1,Math.min(constrained?960:1250,Math.round(box.clientWidth*Math.min(density,devicePixelRatio))))
+}
 let worker,render,busy=false,queued=false,size=1,resolvePoster,settle
 const initialized=new Promise(resolve=>settle=resolve)
 // Move the actual mesh and camera together as the opening composition exits.
@@ -82,11 +88,11 @@ function start(){
    if(data==='initialized'){painted();settle();queued=true}
    if(data==='frame')painted()
    busy=false
-   if(queued){queued=false;draw()}
+   if(queued&&visible&&!document.hidden){queued=false;draw()}
   }
   busy=true
   const surface=canvas.transferControlToOffscreen()
-  size=Math.min(1250,Math.max(1,Math.round(box.clientWidth*Math.min(1.7,devicePixelRatio))))
+  size=resolution()
   worker.postMessage({...state(),canvas:surface},[surface])
  }catch{inline()}
 }
@@ -95,8 +101,9 @@ new IntersectionObserver((entries,observer)=>{
   observer.disconnect()
   script('motion').catch(()=>{})
  }
-},{rootMargin:'1100px 0px'}).observe(document.querySelector('.sequence'))
+},{rootMargin:'650px 0px'}).observe(document.querySelector('.sequence'))
 function tick(t){
+ if(!visible||document.hidden)return
  if(!drag&&!paused&&t-last<30){id=requestAnimationFrame(tick);return}
  const dt=Math.min(.05,(t-last)/1000)
  last=t
@@ -105,9 +112,10 @@ function tick(t){
  draw()
  if(visible&&(!paused||Math.abs(rx-targetX)+Math.abs(ry-targetY)>.001))id=requestAnimationFrame(tick)
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()})
 function wake(){cancelAnimationFrame(id);if(visible)id=requestAnimationFrame(tick)}
 new ResizeObserver(()=>{
- const s=Math.min(1250,Math.round(box.clientWidth*Math.min(1.7,devicePixelRatio)))
+ const s=resolution()
  if(s)size=s
  measureExit();followScroll()
  wake()
@@ -194,5 +202,9 @@ function reveal(){
  document.documentElement.classList.remove('boot')
 }
 addEventListener('scroll',reveal,{once:true,passive:true})
-requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(reveal,120)))
+// Let the hero paint first, then schedule the rest between frames.
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+ if(window.requestIdleCallback)requestIdleCallback(reveal,{timeout:120})
+ else setTimeout(reveal,60)
+}))
 start()
